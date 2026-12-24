@@ -1,59 +1,69 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' wss: ws://localhost:*; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#1a0c05"><title>Saarthi</title>
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#2a1106"><title>Saarthi</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Saarthi"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-:root{color-scheme:dark;--ink:#fff4ea;--dim:#e9c3a4;--night:#1a0c05;--ember:#c2500f;--saffron:#ff8a2b;--gold:#ffc27a;--level:0;--rim:inset 0 1px 0 #ffe3c866,inset 0 -1px 0 #ffb87a1f,inset 0 0 0 .5px #ffd0a340}
+:root{color-scheme:dark;--level:0;--fg:#fff;--dim:#ffe9d8c4;--go:#30d158;--end:#ff3b30;--warm:#ffc48a;--rim:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #ffffff14,inset 0 0 0 .5px #ffffff38}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;background:var(--night)}
-body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;color:var(--ink);font:17px/1.4 -apple-system,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
-#bg{position:absolute;inset:0;background:radial-gradient(85vmax 52vmax at 14% -4%,#a8420c 0,transparent 64%),radial-gradient(70vmax 60vmax at 112% 40%,#6e2408 0,transparent 62%),radial-gradient(90vmax 46vmax at 34% 110%,#8a3a0d 0,transparent 64%),var(--night)}
-#bg::after{content:"";position:absolute;inset:0;background:radial-gradient(62vmax 44vmax at 50% 30%,#ff8a2b 0,transparent 66%);opacity:0;transition:opacity .6s}
-#bg:has(~main.speaking)::after{opacity:.42}
-main{position:relative;height:100%;max-width:460px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
-.glass{background:linear-gradient(160deg,#ffd9b83d,#ff9a4a14 55%,#ffcfa226);-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);box-shadow:var(--rim),0 12px 32px #0a030059}
-header{display:flex;align-items:center;justify-content:space-between;min-height:48px}
-h1{font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.022em;margin:0}
-.round{width:48px;height:48px;border-radius:50%;border:0;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}.round svg{width:24px;height:24px}
-/* Saarthi means charioteer: his face is a chariot wheel. It turns while he thinks and swells with whoever is speaking. */
-#wheel{flex:none;width:min(62vw,34vh,260px);aspect-ratio:1;margin:clamp(14px,5vh,48px) auto 0;border-radius:50%;display:grid;place-items:center;transform:scale(calc(1 + var(--level)*.09));transition:transform .09s linear,width .45s cubic-bezier(.3,.8,.3,1),margin .45s}
-#wheel svg{width:74%;height:74%;overflow:visible;color:var(--gold);transition:color .3s}
-.live #wheel{width:min(38vw,20vh,150px);margin-top:10px}
-.hearing #wheel svg{color:#fff}.speaking #wheel svg{color:var(--saffron)}
-.thinking #spokes{animation:turn 2.6s linear infinite}#spokes{transform-origin:50px 50px}@keyframes turn{to{transform:rotate(360deg)}}
-#status{text-align:center;margin:18px auto 0;color:var(--dim);font-weight:500;min-height:24px;max-width:32ch;text-wrap:balance}
-#log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:10px -4px 16px;padding:22px 4px 4px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none;-webkit-mask:linear-gradient(transparent,#000 26px);mask:linear-gradient(transparent,#000 26px)}
-#log::-webkit-scrollbar{display:none}#log>:first-child{margin-top:auto}
-.say{max-width:86%;padding:11px 16px;border-radius:22px;text-wrap:pretty;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
-.him{align-self:flex-start;border-bottom-left-radius:7px}.me{align-self:flex-end;border-bottom-right-radius:7px;background:#ff8a2b;color:#2a1002}
-.me.wait{opacity:.6}.oops{align-self:center;text-align:center;color:var(--dim);font-size:15px}
-.dock{display:flex;align-items:center;gap:10px;margin-top:auto;padding:10px;border-radius:40px}
-#talk{flex:1;height:60px;border:0;border-radius:30px;background:linear-gradient(170deg,#ff9d47,#e8650f);box-shadow:inset 0 1px 0 #ffe0bf99;color:#2a1002;font:650 18px/1 -apple-system,system-ui,sans-serif;cursor:pointer}
-#talk.on{background:#fff1e4}#talk:active,.round:active{filter:brightness(.88)}
-#mute{width:60px;height:60px;background:#ffd9b826}#mute[aria-pressed=true]{background:#fff1e4;color:#2a1002}
-dialog{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom));width:auto;max-width:436px;max-height:calc(100% - 40px);overflow:auto;margin:0 auto;border:0;border-radius:36px;padding:24px 22px;color:var(--ink);background:linear-gradient(165deg,#743614,#3c1a09)}dialog::backdrop{background:#0a030099}
-h2{font-size:22px;letter-spacing:-.01em;margin:0 0 6px}dialog p{margin:0 0 14px;color:var(--dim);font-size:16px}
-label{display:block;margin-top:14px;font-size:15px;color:var(--dim)}
-input{width:100%;margin-top:6px;padding:14px 16px;border-radius:16px;border:0;background:#0a030066;color:var(--ink);font:16px/1.3 -apple-system,system-ui,sans-serif;-webkit-user-select:text;user-select:text}input::placeholder{color:#e9c3a499}
-.wide{width:100%;margin-top:14px;padding:16px;border:0;border-radius:99px;font:600 17px/1 -apple-system,system-ui,sans-serif;cursor:pointer;background:#ffd9b82e;color:var(--ink)}.wide.main{background:linear-gradient(170deg,#ff9d47,#e8650f);color:#2a1002}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media(max-height:560px){#wheel{width:84px;margin-top:4px}.live #wheel{display:none}#status{margin-top:8px}}
-@media(prefers-reduced-transparency:reduce){.glass{background:#5a2a10;-webkit-backdrop-filter:none;backdrop-filter:none}}
-@media(prefers-reduced-motion:reduce){*,::after{transition:none!important}.thinking #spokes{animation:none}.thinking #wheel{opacity:.7}#wheel{transform:none}}
+html{-webkit-text-size-adjust:100%}
+body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;background:#2a1106;color:var(--fg);font:17px/1.4 -apple-system,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+/* Same call screen as Lisa, in dark orange. The backdrop brightens while Saarthi speaks. */
+#bg,#bg::after{position:absolute;inset:0;background:radial-gradient(95vmax 60vmax at 12% 4%,#d9661c 0,transparent 62%),radial-gradient(80vmax 60vmax at 108% 34%,#94330f 0,transparent 60%),radial-gradient(90vmax 60vmax at 40% 108%,#a8480f 0,transparent 62%),#2a1106}
+#bg::after{content:"";background:radial-gradient(70vmax 46vmax at 50% 24%,#ff9a3f 0,transparent 66%),radial-gradient(70vmax 50vmax at 90% 92%,#d1481a 0,transparent 60%);opacity:0;transition:opacity .7s}
+#bg:has(~main #face.speaking)::after{opacity:.75}
+main{position:relative;height:100%;max-width:430px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top)) 24px calc(34px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+header{text-align:center}#status{margin:0;color:var(--dim);font-weight:500;font-variant-numeric:tabular-nums;min-height:24px;text-wrap:balance}
+h1{font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.02em;margin:2px 0 0}
+.glass,#face{background:linear-gradient(155deg,#ffffff42,#ffffff17 55%,#ffffff24);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);box-shadow:var(--rim),0 10px 30px #0000002e}
+#face{width:148px;height:148px;margin:34px auto 0;border-radius:50%;display:grid;place-items:center;font-size:62px;font-weight:500;outline:0 solid transparent;transition:outline .25s,transform .09s linear;transform:scale(calc(1 + var(--level)*.07))}
+.live #face{width:76px;height:76px;font-size:32px;margin-top:16px}.live.nocap #face{width:148px;height:148px;font-size:62px;margin-top:34px}
+#face.hearing{outline:4px solid var(--go);outline-offset:5px}#face.thinking{outline:4px solid #ffffff70;outline-offset:5px}#face.speaking{outline:4px solid var(--warm);outline-offset:5px}
+#hint{text-align:center;color:var(--dim);margin:28px auto 0;max-width:29ch;text-wrap:balance}
+#log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:16px -6px 20px;padding:20px 6px 4px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none;-webkit-mask:linear-gradient(transparent,#000 28px);mask:linear-gradient(transparent,#000 28px)}
+#log::-webkit-scrollbar{display:none}#log>:first-child{margin-top:auto}.nocap #log{visibility:hidden}
+.say{font-size:20px;line-height:1.32;font-weight:500;letter-spacing:-.01em;padding:0 4px;text-wrap:pretty}
+.me{align-self:flex-end;max-width:84%;text-align:right;font-size:17px;line-height:1.35;color:var(--dim);padding:0 4px;overflow-wrap:anywhere}.oops{text-align:center;color:var(--dim);font-size:15px}
+.keys{display:flex;justify-content:center;gap:30px;margin-top:auto}.live .keys{margin-top:0}
+.key{display:flex;flex-direction:column;align-items:center;gap:8px;width:78px;padding:0;background:none;border:0;color:var(--fg);font:500 14px/1.2 -apple-system,system-ui,sans-serif;cursor:pointer}
+.key i{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;transition:transform .15s,background .2s}.key:active i{transform:scale(.93)}.key svg{width:33px;height:33px;fill:currentColor}
+#call i{background:linear-gradient(155deg,#5fe681,var(--go))}#end i{background:linear-gradient(155deg,#ff6a61,var(--end))}#end svg{transform:rotate(135deg)}
+.key[aria-pressed=true] i{background:#fff;color:#3a1505}
+#mem{max-height:calc(100% - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain}
+.fact{display:flex;gap:6px;align-items:flex-start;padding:4px 0;border-top:.5px solid #ffffff2e}.fact:first-child{border:0}.fact textarea{flex:1;min-width:0;field-sizing:content;resize:none;border:0;border-radius:12px;padding:10px;background:none;color:var(--fg);font:16px/1.35 -apple-system,system-ui,sans-serif;-webkit-user-select:text;user-select:text}.fact textarea:focus{background:#0000003d}
+.fact button{border:0;border-radius:99px;background:none;color:#ffd0b0;font:500 15px/1 -apple-system,system-ui,sans-serif;min-height:44px;padding:0 10px;cursor:pointer}
+.pills{display:flex;justify-content:center;gap:12px;margin-top:26px}.pill{border:0;color:var(--fg);font:500 16px/1 -apple-system,system-ui,sans-serif;padding:14px 22px;border-radius:99px;cursor:pointer}
+dialog{background:linear-gradient(160deg,#8a4119,#4a1f0a)!important;position:fixed;inset:calc(20px + env(safe-area-inset-top)) 14px auto;width:auto;max-width:400px;margin:0 auto;border:0;border-radius:34px;padding:22px;color:var(--fg)}dialog::backdrop{background:#0006}
+dialog h2{font-size:20px;margin:0 0 6px;text-align:center}label{display:block;margin-top:14px;font-size:14px;color:var(--dim)}
+input{width:100%;margin-top:6px;padding:14px 16px;border-radius:16px;border:0;background:#0000003d;color:var(--fg);font:16px/1.3 -apple-system,system-ui,sans-serif;-webkit-user-select:text;user-select:text}input::placeholder{color:#ffffff80}
+.wide{width:100%;margin-top:12px;padding:15px;border:0;border-radius:99px;background:#ffffff2e;color:var(--fg);font:600 17px/1 -apple-system,system-ui,sans-serif;cursor:pointer}dialog p{margin:0 0 8px;text-align:center;color:var(--dim);font-size:16px;text-wrap:balance}
+#done,#mdone{width:100%;margin-top:20px;padding:15px;border:0;border-radius:99px;background:#fff;color:#3a1505;font:600 17px/1 -apple-system,system-ui,sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+@media(max-height:640px){main{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(18px + env(safe-area-inset-bottom))}h1{font-size:36px}#face{width:104px;height:104px;margin-top:18px}.live #face{display:none}.live.nocap #face{display:grid;width:104px;height:104px}#hint{margin-top:18px}.key,.key i{width:68px}.key i{height:68px}}
+@media(prefers-reduced-transparency:reduce){.glass,#face{background:#7a3514;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){*,::after{transition:none!important}}
 </style></head><body><div id="bg" aria-hidden="true"></div><main id="app">
-<header><h1>Saarthi</h1><button class="round glass" id="setup" aria-label="Connection settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8h8m6 0h2M4 16h2m6 0h8"/><circle cx="15" cy="8" r="2.6"/><circle cx="9" cy="16" r="2.6"/></svg></button></header>
-<div id="wheel" class="glass" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor"><circle cx="50" cy="50" r="46" stroke-width="5"/><g id="spokes" stroke-width="3.4" stroke-linecap="round"><path d="M50 37V11M50 63v26M37 50H11M63 50h26M40.8 40.8 22.4 22.4M59.2 59.2l18.4 18.4M59.2 40.8l18.4-18.4M40.8 59.2 22.4 77.6"/></g><circle cx="50" cy="50" r="10" stroke-width="5"/></svg></div>
-<p id="status" role="status">Tap Talk and just speak</p>
+<header><p id="status" role="status">Personal assistant</p><h1>Saarthi</h1></header>
+<div id="face" aria-hidden="true">S</div>
+<p id="hint">Tap Call and just speak. You can interrupt him any time.</p>
 <div id="log" aria-live="polite" hidden></div>
-<div class="dock glass"><button class="round" id="mute" aria-pressed="false" aria-label="Mute microphone" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5.5-3a5.5 5.5 0 0 1-11 0H5a7 7 0 0 0 6.2 6.95V22h1.6v-3.05A7 7 0 0 0 19 12z"/></svg></button><button id="talk">Talk</button></div>
+<div class="keys">
+<button class="key" id="mute" aria-pressed="false" hidden><i class="glass"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5.5-3a5.5 5.5 0 0 1-11 0H5a7 7 0 0 0 6.2 6.95V22h1.6v-3.05A7 7 0 0 0 19 12z"/></svg></i><span>Mute</span></button>
+<button class="key" id="call"><i class="glass"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg></i><span>Call</span></button>
+<button class="key" id="end" hidden><i class="glass"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg></i><span>End</span></button>
+<button class="key" id="cap" aria-pressed="true" hidden><i class="glass"><svg viewBox="0 0 24 24"><path d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-6.2L8 22v-4H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm1.5 4.2v1.6h11V8.2zm0 4v1.6h7v-1.6z" fill-rule="evenodd"/></svg></i><span>Captions</span></button>
+</div>
+<div class="pills" id="pills"><button id="memo" class="pill glass">Memory</button><button id="setup" class="pill glass">Connection</button></div>
 </main>
-<dialog id="sheet" aria-labelledby="st"><h2 id="st">Connect to Saarthi</h2><p id="tip"></p>
-<button class="wide main" id="paste">Paste setup link</button><button class="wide main" id="copy" hidden>Copy setup link</button>
+<dialog id="sheet" class="glass" aria-labelledby="st"><h2 id="st">Connection</h2><p id="tip"></p>
+<button class="wide" id="paste">Paste setup link</button><button class="wide" id="copy" hidden>Copy setup link</button>
 <label>Address<input id="addr" placeholder="wss://your-device.ts.net/saarthi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
 <label>Passcode<input id="code" type="password" autocomplete="off"></label>
-<button class="wide" id="done">Done</button></dialog>
+<button id="done">Done</button></dialog>
+<dialog id="mem" class="glass" aria-labelledby="mt"><h2 id="mt">Memory</h2><p id="mtip" role="status"></p><div id="facts"></div>
+<label>Add something to remember<input id="fact" maxlength="400" autocomplete="off" enterkeyhint="done"></label>
+<button class="wide" id="erase">Erase everything</button><button id="mdone">Done</button></dialog>
 <script>
 const $=id=>document.getElementById(id),app=$("app"),sheet=$("sheet");
 const installed=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,ios=/iP(hone|ad|od)/.test(navigator.userAgent);
@@ -71,8 +81,18 @@ fill();fromLink();addEventListener("hashchange",fromLink);
 $("addr").onchange=()=>{const a=$("addr").value=tidy($("addr").value);if(a!==store.addr){localStorage.saarthiAddr=a;localStorage.saarthiCode="";$("code").value=""}};
 $("code").onchange=()=>localStorage.saarthiCode=$("code").value.trim();
 $("setup").onclick=()=>open(store.code?"Connected details are saved on this device.":"Copy the setup link from your Mac, then paste it here.");$("done").onclick=()=>sheet.close();
-$("paste").onclick=async()=>{try{const t=await navigator.clipboard.readText();if(take(t.split("#")[1]||"")){sheet.close();status("Ready. Tap Talk and just speak")}else $("tip").textContent="That is not a Saarthi setup link. Copy it again, then paste."}catch{$("tip").textContent="Pasting was not allowed. Type the address and passcode below."}};
+$("paste").onclick=async()=>{try{const t=await navigator.clipboard.readText();if(take(t.split("#")[1]||"")){sheet.close();status("Ready to call")}else $("tip").textContent="That is not a Saarthi setup link. Copy it again, then paste."}catch{$("tip").textContent="Pasting was not allowed. Type the address and passcode below."}};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname+"#"+new URLSearchParams({url:store.addr,passcode:store.code}));$("copy").textContent="Copied"}catch{$("tip").textContent="Copying was not allowed. Open the setup link again in the app's browser."}setTimeout(()=>$("copy").textContent="Copy setup link",2500)};
+// Memory: what Saarthi has learned, over a short connection of its own. Changes save at once.
+let mws,armed=0;const tell=(type,x={})=>mws?.readyState===1&&mws.send(JSON.stringify({type,...x}));
+function facts(e){const L=e.facts;$("mtip").textContent=(L.length?"Tap a line to change it.":"Nothing stored yet.")+(e.waiting?" Still sorting your last conversation.":"");$("erase").hidden=!L.length&&!e.waiting;
+ $("facts").replaceChildren(...L.map(f=>{const d=document.createElement("div"),t=document.createElement("textarea"),b=document.createElement("button");d.className="fact";t.value=f.text;t.maxLength=400;t.rows=Math.ceil(f.text.length/30);t.setAttribute("aria-label","Memory");t.onchange=()=>t.value.trim()?tell("memory.save",{id:f.id,text:t.value}):t.value=f.text;b.textContent="Forget";b.setAttribute("aria-label","Forget: "+f.text);b.onclick=()=>tell("memory.forget",{id:f.id});d.append(t,b);return d}))}
+$("memo").onclick=()=>{if(!store.addr||!store.code)return open("Connect first, then you can see what he remembers.");$("facts").textContent="";$("erase").hidden=true;$("mtip").textContent="Loading…";$("mem").showModal();
+ const w=mws=new WebSocket(store.addr);w.onopen=()=>{w.send(JSON.stringify({type:"auth",passcode:store.code}));w.send(JSON.stringify({type:"memory.list"}))};w.onmessage=m=>{const e=JSON.parse(m.data);if(e.type==="memory.facts")facts(e)};
+ w.onclose=e=>{if(mws===w){mws=null;$("mtip").textContent=e.code===4401?"Passcode not accepted.":"Can't reach Saarthi. Check that Tailscale is on.";$("erase").hidden=true}}};
+$("fact").onchange=()=>{const t=$("fact").value.trim();if(t&&tell("memory.save",{text:t})!==false)$("fact").value=""};
+$("erase").onclick=()=>{if(Date.now()-armed<4000){armed=0;$("erase").textContent="Erase everything";tell("memory.erase")}else{armed=Date.now();$("erase").textContent="Tap again to erase for good";setTimeout(()=>$("erase").textContent="Erase everything",4000)}};
+$("mdone").onclick=()=>$("mem").close();$("mem").onclose=()=>{const w=mws;mws=null;w?.close()};
 addEventListener("gesturestart",e=>e.preventDefault());
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
@@ -87,51 +107,52 @@ if(++this.k===12){this.port.postMessage({out:Math.sqrt(this.v/(12*w.length))});t
 const PAUSE_MS=700,PREROLL=6;            // silence that ends your turn; pieces kept from before you start
 let ws,ctx,stream,line,lock,phase="idle",muted=false,playing=false,ready=false,speaking=false,busy=false,skip=false,finish=false,pending=[],pre=[],loud=0,quiet=0,floor=.004,his=null,mine=null;
 const send=(type,x={})=>ws?.readyState===1&&ws.send(JSON.stringify({type,...x}));
-const status=t=>$("status").textContent=t;
-function mood(m,t){app.classList.remove("hearing","thinking","speaking");if(m)app.classList.add(m);status(t)}
-const rest=()=>mood("",muted?"Muted":"Listening");
+const status=t=>$("status").textContent=t;let t0=0,timer;
+const clock=()=>{const s=Math.floor((Date.now()-t0)/1000);status(String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0"))};
+const mood=m=>$("face").className=m,rest=()=>mood("");
 const level=v=>app.style.setProperty("--level",Math.min(1,v*7).toFixed(3));
-function bubble(cls,text=""){const d=document.createElement("div");d.className="say "+cls;d.textContent=text;$("log").append(d);down();return d}
+function bubble(cls,text=""){const d=document.createElement("div");d.className=cls==="him"?"say":cls;d.textContent=text;$("log").append(d);down();return d}
 function down(){const l=$("log");l.scrollTop=l.scrollHeight}
 const b64=p=>{const b=new Uint8Array(p.buffer);let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
 const push=a=>busy?pending.push(a):send("input_audio_buffer.append",{audio:a});
-function respond(){busy=true;send("response.create");mood("thinking","Thinking")}
+function respond(){busy=true;send("response.create");mood("thinking")}
 function flush(){for(const a of pending)send("input_audio_buffer.append",{audio:a});pending=[];if(finish){finish=false;respond()}}
 function hear(pcm,rms){if(!ready)return;if(muted){if(!speaking)return;pcm=new Int16Array(800);rms=0}
  if(!playing)level(rms);const hot=rms>Math.max(floor*3.5,playing?.03:.012),a=b64(pcm);   // stricter while he talks, to ignore echo
  if(!speaking){floor=Math.min(.02,floor*.97+rms*.03);pre.push(a);if(pre.length>PREROLL)pre.shift();loud=hot?loud+1:0;if(loud<(playing?4:2))return;
-  speaking=true;quiet=loud=0;line.port.postMessage("clear");if(busy&&!skip){skip=true;send("response.cancel")}mood("hearing","Hearing you");pre.forEach(push);pre=[];return}
+  speaking=true;quiet=loud=0;line.port.postMessage("clear");if(busy&&!skip){skip=true;send("response.cancel")}mood("hearing");pre.forEach(push);pre=[];return}
  push(a);quiet=hot?0:quiet+50;if(quiet<PAUSE_MS)return;
- speaking=false;mine??=bubble("me wait","…");if(busy){finish=true;mood("thinking","Thinking")}else respond()}
+ speaking=false;mine??=bubble("me wait","…");if(busy){finish=true;mood("thinking")}else respond()}
 function on(e){switch(e.type){
- case"session.created":phase="live";send("session.update",{session:{audio:{input:{format:{type:"audio/pcm",rate:16000}}}}});break;
+ case"session.created":phase="live";t0=Date.now();clock();timer=setInterval(clock,1000);send("session.update",{session:{audio:{input:{format:{type:"audio/pcm",rate:16000}}}}});break;
  case"session.updated":ready=busy=true;break;
  case"saarthi.heard":if(mine){if(e.text){mine.textContent=e.text;mine.classList.remove("wait")}else mine.remove();mine=null;down()}break;
- case"response.output_text.delta":if(!skip){his??=bubble("him glass");his.textContent+=e.delta;down()}break;
+ case"response.output_text.delta":if(!skip){his??=bubble("him");his.textContent+=e.delta;down()}break;
  case"response.output_audio.delta":if(!skip){const r=atob(e.delta),p=new Int16Array(r.length>>1);for(let i=0;i<p.length;i++)p[i]=r.charCodeAt(2*i)|r.charCodeAt(2*i+1)<<8;line.port.postMessage(p)}break;
  case"response.done":busy=skip=false;his=null;flush();if(!playing&&!speaking&&!busy)rest();break;
  case"error":bubble("oops","Something went wrong: "+(e.error?.message||"unknown")+".")}}
 async function start(){if(phase!=="idle")return;
  if(!/^(wss:\/\/|ws:\/\/localhost[:/])/.test(store.addr)||!store.code)return open(installed||!ios?"Copy the setup link from your Mac, then paste it here.":"Open the setup link from your Mac on this phone, or paste it here.");
  phase="starting";muted=playing=ready=speaking=busy=skip=finish=false;pending=[];pre=[];loud=0;his=mine=null;$("log").textContent="";$("mute").setAttribute("aria-pressed",false);
- app.classList.add("live");$("log").hidden=$("mute").hidden=false;$("talk").textContent="End";$("talk").classList.add("on");mood("thinking","Connecting");
+ app.classList.add("live");show(true);$("log").hidden=false;$("hint").hidden=true;mood("thinking");status("Calling…");
  try{if(navigator.audioSession)navigator.audioSession.type="play-and-record";ctx=new AudioContext();const up=ctx.resume();
   stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
   await Promise.race([up,new Promise((_,no)=>setTimeout(()=>no(Error("no sound output found")),5000))]);if(phase!=="starting")return stop();
   await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([worker],{type:"text/javascript"})))}
- catch(e){return stop(e.name==="NotAllowedError"?"The microphone is blocked. Allow it, then tap Talk.":"Could not start audio: "+e.message)}
+ catch(e){return stop(e.name==="NotAllowedError"?"The microphone is blocked. Allow it, then call again.":"Could not start audio: "+e.message)}
  if(phase!=="starting")return stop();
  line=new AudioWorkletNode(ctx,"line",{channelCount:1,channelCountMode:"explicit",outputChannelCount:[1]});const f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=7000;ctx.createMediaStreamSource(stream).connect(f);f.connect(line);line.connect(ctx.destination);
- line.port.onmessage=({data:m})=>{if(m.pcm)hear(m.pcm,m.rms);else if("out"in m){if(playing)level(m.out)}else{playing=m.playing;if(playing)mood("speaking","Speaking. Talk to interrupt");else if(!speaking)busy?mood("thinking","Thinking"):rest()}};
- stream.getAudioTracks()[0].onended=()=>stop("The microphone stopped. Tap Talk to go on.");
+ line.port.onmessage=({data:m})=>{if(m.pcm)hear(m.pcm,m.rms);else if("out"in m){if(playing)level(m.out)}else{playing=m.playing;if(playing)mood("speaking");else if(!speaking)busy?mood("thinking"):rest()}};
+ stream.getAudioTracks()[0].onended=()=>stop("The microphone stopped. Call again to go on.");
  navigator.wakeLock?.request("screen").then(l=>phase==="idle"?l.release():lock=l).catch(()=>{});
  try{ws=new WebSocket(store.addr)}catch{return stop("That address is not valid")}
  const me=ws,lost="Can't reach Saarthi. Check that Tailscale is on.";setTimeout(()=>{if(phase==="starting"&&ws===me)stop(lost)},15000);
  ws.onopen=()=>send("auth",{passcode:store.code});ws.onmessage=m=>on(JSON.parse(m.data));
- ws.onclose=e=>stop({4401:"Passcode not accepted. Paste the setup link again.",4409:"Saarthi was opened on another device."}[e.code]||(phase==="live"?"The connection dropped. Tap Talk to go on.":lost))}
-function stop(why="Tap Talk and just speak"){phase="idle";ready=playing=speaking=false;if(ws){ws.onclose=ws.onmessage=null;ws.close();ws=null}
- stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=null;ctx?.close().catch(()=>{});ctx=line=null;lock?.release();lock=null;level(0);mine?.remove();mine=null;mood("",why);
- $("mute").hidden=true;$("talk").textContent="Talk";$("talk").classList.remove("on");if(!$("log").childElementCount){app.classList.remove("live");$("log").hidden=true}}
-$("talk").onclick=()=>phase==="idle"?start():stop();
-$("mute").onclick=()=>{muted=!muted;$("mute").setAttribute("aria-pressed",muted);if(!playing&&!busy&&!speaking)rest();if(muted)level(0)};
+ ws.onclose=e=>stop({4401:"Passcode not accepted. Paste the setup link again.",4409:"Saarthi was opened on another device."}[e.code]||(phase==="live"?"The connection dropped. Call again to go on.":lost))}
+function stop(why="Call ended"){phase="idle";ready=playing=speaking=false;if(ws){ws.onclose=ws.onmessage=null;ws.close();ws=null}
+ stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=null;ctx?.close().catch(()=>{});ctx=line=null;lock?.release();lock=null;level(0);mine?.remove();mine=null;rest();clearInterval(timer);status(why);
+ show(false);app.classList.remove("nocap");$("cap").setAttribute("aria-pressed",true);if(!$("log").childElementCount){app.classList.remove("live");$("log").hidden=true;$("hint").hidden=false}}
+function show(on){for(const i of["mute","end","cap"])$(i).hidden=!on;$("call").hidden=$("pills").hidden=on}
+$("call").onclick=start;$("end").onclick=()=>stop();$("cap").onclick=()=>{const off=app.classList.toggle("nocap");$("cap").setAttribute("aria-pressed",!off);down()};
+$("mute").onclick=()=>{muted=!muted;$("mute").setAttribute("aria-pressed",muted);if(muted)level(0)};
 </script></body></html>
