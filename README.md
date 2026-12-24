@@ -8,4 +8,4 @@ An installable phone app for talking to a self-hosted voice agent over a WebSock
 
 The part after `#` is never sent to the web server. The app saves both values on the device and clears them from the address bar.
 
-On iPhone, open the link in Safari, tap **Copy setup link**, then Share > Add to Home Screen. Open the app from the Home Screen and tap **Paste setup link**.
+On iPhone, open the link in Safari, then tap Share > Add to Home Screen. The installed app opens already set up. The saved icon holds the passcode, so keep that link private.

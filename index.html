@@ -1,23 +1,24 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' wss: ws://localhost:*; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#2a1106"><title>Alex</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Alex"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#000000"><title>Alex</title>
+<script>
+// iPhone gives an installed app empty storage of its own. Without a manifest it installs the current address, setup link included, so the app opens already set up.
+if(navigator.standalone===undefined){const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.append(l)}
+</script>
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Alex"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
 :root{color-scheme:dark;--level:0;--fg:#fff;--dim:#ffe9d8c4;--go:#30d158;--end:#ff3b30;--warm:#ffc48a;--rim:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #ffffff14,inset 0 0 0 .5px #ffffff38}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;background:#2a1106;color:var(--fg);font:17px/1.4 -apple-system,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
-/* Same call screen as Lisa, in dark orange. The backdrop brightens while Alex speaks. */
-#bg,#bg::after{position:absolute;inset:0;background:radial-gradient(95vmax 60vmax at 12% 4%,#d9661c 0,transparent 62%),radial-gradient(80vmax 60vmax at 108% 34%,#94330f 0,transparent 60%),radial-gradient(90vmax 60vmax at 40% 108%,#a8480f 0,transparent 62%),#2a1106}
-#bg::after{content:"";background:radial-gradient(70vmax 46vmax at 50% 24%,#ff9a3f 0,transparent 66%),radial-gradient(70vmax 50vmax at 90% 92%,#d1481a 0,transparent 60%);opacity:0;transition:opacity .7s}
-#bg:has(~main #face.speaking)::after{opacity:.75}
-main{position:relative;height:100%;max-width:430px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top)) 24px calc(34px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
-header{text-align:center}#status{margin:0;color:var(--dim);font-weight:500;font-variant-numeric:tabular-nums;min-height:24px;text-wrap:balance}
+html{-webkit-text-size-adjust:100%;background:#000}
+body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;background:#000;color:var(--fg);font:17px/1.4 -apple-system,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+/* Same call screen as Lisa, on plain black with orange glass. */
+main{position:relative;height:100%;max-width:430px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 24px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+header{text-align:center}.line{display:flex;align-items:center;justify-content:center;gap:8px}#dot{flex:none;width:9px;height:9px;border-radius:50%;background:#8e8e93;transition:background .3s}#dot.on{background:var(--go);box-shadow:0 0 8px #30d158b3}#dot.off{background:var(--end)}#status{margin:0;color:var(--dim);font-weight:500;font-variant-numeric:tabular-nums;min-height:24px;text-wrap:balance}
 h1{font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.02em;margin:2px 0 0}
 .glass,#face{background:linear-gradient(155deg,#ffffff42,#ffffff17 55%,#ffffff24);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);box-shadow:var(--rim),0 10px 30px #0000002e}
-#face{width:148px;height:148px;margin:34px auto 0;border-radius:50%;display:grid;place-items:center;font-size:62px;font-weight:500;outline:0 solid transparent;transition:outline .25s,transform .09s linear;transform:scale(calc(1 + var(--level)*.07))}
+#face{background:radial-gradient(circle at 32% 18%,#ffb673,#e8650f 46%,#6b2606);width:148px;height:148px;margin:34px auto 0;border-radius:50%;display:grid;place-items:center;font-size:62px;font-weight:500;outline:0 solid transparent;transition:outline .25s,transform .09s linear;transform:scale(calc(1 + var(--level)*.07))}
 .live #face{width:76px;height:76px;font-size:32px;margin-top:16px}.live.nocap #face{width:148px;height:148px;font-size:62px;margin-top:34px}
 #face.hearing{outline:4px solid var(--go);outline-offset:5px}#face.thinking{outline:4px solid #ffffff70;outline-offset:5px}#face.speaking{outline:4px solid var(--warm);outline-offset:5px}
 #hint{text-align:center;color:var(--dim);margin:28px auto 0;max-width:29ch;text-wrap:balance}
@@ -29,22 +30,22 @@ h1{font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.02em;margin:2
 .key{display:flex;flex-direction:column;align-items:center;gap:8px;width:78px;padding:0;background:none;border:0;color:var(--fg);font:500 14px/1.2 -apple-system,system-ui,sans-serif;cursor:pointer}
 .key i{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;transition:transform .15s,background .2s}.key:active i{transform:scale(.93)}.key svg{width:33px;height:33px;fill:currentColor}
 #call i{background:linear-gradient(155deg,#5fe681,var(--go))}#end i{background:linear-gradient(155deg,#ff6a61,var(--end))}#end svg{transform:rotate(135deg)}
-.key[aria-pressed=true] i{background:#fff;color:#3a1505}
+.key[aria-pressed=true] i{background:#fff;color:#111}
 #mem{max-height:calc(100% - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain}
 .fact{display:flex;gap:6px;align-items:flex-start;padding:4px 0;border-top:.5px solid #ffffff2e}.fact:first-child{border:0}.fact textarea{flex:1;min-width:0;field-sizing:content;resize:none;border:0;border-radius:12px;padding:10px;background:none;color:var(--fg);font:16px/1.35 -apple-system,system-ui,sans-serif;-webkit-user-select:text;user-select:text}.fact textarea:focus{background:#0000003d}
 .fact button{border:0;border-radius:99px;background:none;color:#ffd0b0;font:500 15px/1 -apple-system,system-ui,sans-serif;min-height:44px;padding:0 10px;cursor:pointer}
 .pills{display:flex;justify-content:center;gap:12px;margin-top:26px}.pill{border:0;color:var(--fg);font:500 16px/1 -apple-system,system-ui,sans-serif;padding:14px 22px;border-radius:99px;cursor:pointer}
-dialog{background:linear-gradient(160deg,#8a4119,#4a1f0a)!important;position:fixed;inset:calc(20px + env(safe-area-inset-top)) 14px auto;width:auto;max-width:400px;margin:0 auto;border:0;border-radius:34px;padding:22px;color:var(--fg)}dialog::backdrop{background:#0006}
+dialog{background:#1c1c1e!important;position:fixed;inset:calc(20px + env(safe-area-inset-top)) 14px auto;width:auto;max-width:400px;margin:0 auto;border:0;border-radius:34px;padding:22px;color:var(--fg)}dialog::backdrop{background:#000000a6}
 dialog h2{font-size:20px;margin:0 0 6px;text-align:center}label{display:block;margin-top:14px;font-size:14px;color:var(--dim)}
 input{width:100%;margin-top:6px;padding:14px 16px;border-radius:16px;border:0;background:#0000003d;color:var(--fg);font:16px/1.3 -apple-system,system-ui,sans-serif;-webkit-user-select:text;user-select:text}input::placeholder{color:#ffffff80}
 .wide{width:100%;margin-top:12px;padding:15px;border:0;border-radius:99px;background:#ffffff2e;color:var(--fg);font:600 17px/1 -apple-system,system-ui,sans-serif;cursor:pointer}dialog p{margin:0 0 8px;text-align:center;color:var(--dim);font-size:16px;text-wrap:balance}
-#done,#mdone{width:100%;margin-top:20px;padding:15px;border:0;border-radius:99px;background:#fff;color:#3a1505;font:600 17px/1 -apple-system,system-ui,sans-serif;cursor:pointer}
+#done,#mdone{width:100%;margin-top:20px;padding:15px;border:0;border-radius:99px;background:#fff;color:#111;font:600 17px/1 -apple-system,system-ui,sans-serif;cursor:pointer}
 :focus-visible{outline:3px solid var(--warm);outline-offset:3px}
 @media(max-height:640px){main{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(18px + env(safe-area-inset-bottom))}h1{font-size:36px}#face{width:104px;height:104px;margin-top:18px}.live #face{display:none}.live.nocap #face{display:grid;width:104px;height:104px}#hint{margin-top:18px}.key,.key i{width:68px}.key i{height:68px}}
-@media(prefers-reduced-transparency:reduce){.glass,#face{background:#7a3514;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){.glass,#face{background:#3a3a3c;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){*,::after{transition:none!important}}
-</style></head><body><div id="bg" aria-hidden="true"></div><main id="app">
-<header><p id="status" role="status">Personal assistant</p><h1>Alex</h1></header>
+</style></head><body><main id="app">
+<header><div class="line"><i id="dot"></i><p id="status" role="status">Personal assistant</p></div><h1>Alex</h1></header>
 <div id="face" aria-hidden="true">A</div>
 <p id="hint">Tap Call and just speak. You can interrupt her any time.</p>
 <div id="log" aria-live="polite" hidden></div>
@@ -66,7 +67,7 @@ input{width:100%;margin-top:6px;padding:14px 16px;border-radius:16px;border:0;ba
 <button class="wide" id="erase">Erase everything</button><button id="mdone">Done</button></dialog>
 <script>
 const $=id=>document.getElementById(id),app=$("app"),sheet=$("sheet");
-const installed=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+const installed=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.standalone!==undefined&&navigator.maxTouchPoints>1;
 // Setup link: ...#url=wss://host/alex&passcode=... Browsers never send the part after "#" to the web server.
 const tidy=a=>{a=a.trim().replace(/^https:/i,"wss:").replace(/^http:/i,"ws:");if(a&&!/^wss?:/i.test(a))a="wss://"+a;return a.replace(/^(wss?:\/\/[^\/]+)\/?$/i,"$1/alex")};
 const store={get addr(){return localStorage.alexAddr||""},get code(){return localStorage.alexCode||""}};
@@ -75,14 +76,16 @@ function take(hash){const h=new URLSearchParams(hash),url=h.get("url"),pass=h.ge
  if(url){const a=tidy(url);if(a!==store.addr)localStorage.alexCode="";localStorage.alexAddr=a}   // never hand a saved passcode to a different address
  if(pass)localStorage.alexCode=pass.trim();fill();return true}
 function open(tip){$("tip").textContent=tip;const share=!installed&&store.addr&&store.code;$("copy").hidden=!share;$("paste").hidden=!!share;if(!sheet.open)sheet.showModal()}
-function fromLink(){if(!location.hash)return;const ok=take(location.hash.slice(1));history.replaceState(null,"",location.pathname);
- if(ok&&!installed)open(ios?"This browser is set up. For the app: tap Copy setup link, then Share, then Add to Home Screen. Open Alex there and tap Paste setup link.":"This browser is set up. You can also install Alex from the browser menu.")}
+const link=()=>"#"+new URLSearchParams({url:store.addr,passcode:store.code});
+const carry=()=>history.replaceState(null,"",location.pathname+(ios&&!installed&&store.addr&&store.code?link():""));   // iPhone's Add to Home Screen saves this address
+function fromLink(){const l=location.hash,fresh=l&&l!==localStorage.alexLink&&take(l.slice(1));if(fresh)localStorage.alexLink=l;carry();   // an installed app starts with its old link every time, so use each link once
+ if(fresh&&!installed)open(ios?"This phone is set up. Now tap Share, then Add to Home Screen. Alex will open there already connected.":"This browser is set up. You can also install Alex from the browser menu.")}
 fill();fromLink();addEventListener("hashchange",fromLink);
 $("addr").onchange=()=>{const a=$("addr").value=tidy($("addr").value);if(a!==store.addr){localStorage.alexAddr=a;localStorage.alexCode="";$("code").value=""}};
 $("code").onchange=()=>localStorage.alexCode=$("code").value.trim();
-$("setup").onclick=()=>open(store.code?"Connected details are saved on this device.":"Copy the setup link from your Mac, then paste it here.");$("done").onclick=()=>sheet.close();
-$("paste").onclick=async()=>{try{const t=await navigator.clipboard.readText();if(take(t.split("#")[1]||"")){sheet.close();status("Ready to call")}else $("tip").textContent="That is not a Alex setup link. Copy it again, then paste."}catch{$("tip").textContent="Pasting was not allowed. Type the address and passcode below."}};
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname+"#"+new URLSearchParams({url:store.addr,passcode:store.code}));$("copy").textContent="Copied"}catch{$("tip").textContent="Copying was not allowed. Open the setup link again in the app's browser."}setTimeout(()=>$("copy").textContent="Copy setup link",2500)};
+$("setup").onclick=()=>open(store.code?"Connected details are saved on this device.":"Copy the setup link from your Mac, then paste it here.");$("done").onclick=()=>sheet.close();sheet.onclose=()=>{carry();check()};
+$("paste").onclick=async()=>{try{const t=await navigator.clipboard.readText();if(take(t.split("#")[1]||"")){sheet.close()}else $("tip").textContent="That is not an Alex setup link. Copy it again, then paste."}catch{$("tip").textContent="Pasting was not allowed. Type the address and passcode below."}};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname+link());$("copy").textContent="Copied"}catch{$("tip").textContent="Copying was not allowed. Open the setup link again in the app's browser."}setTimeout(()=>$("copy").textContent="Copy setup link",2500)};
 // Memory: what Alex has learned, over a short connection of its own. Changes save at once.
 let mws,armed=0;const tell=(type,x={})=>mws?.readyState===1&&mws.send(JSON.stringify({type,...x}));
 function facts(e){const L=e.facts;$("mtip").textContent=(L.length?"Tap a line to change it.":"Nothing stored yet.")+(e.waiting?" Still sorting your last conversation.":"");$("erase").hidden=!L.length&&!e.waiting;
@@ -93,6 +96,13 @@ $("memo").onclick=()=>{if(!store.addr||!store.code)return open("Connect first, t
 $("fact").onchange=()=>{const t=$("fact").value.trim();if(t&&tell("memory.save",{text:t})!==false)$("fact").value=""};
 $("erase").onclick=()=>{if(Date.now()-armed<4000){armed=0;$("erase").textContent="Erase everything";tell("memory.erase")}else{armed=Date.now();$("erase").textContent="Tap again to erase for good";setTimeout(()=>$("erase").textContent="Erase everything",4000)}};
 $("mdone").onclick=()=>$("mem").close();$("mem").onclose=()=>{const w=mws;mws=null;w?.close()};
+// The dot: green when Alex can be reached and accepts the passcode.
+const dot=x=>$("dot").className=x;let asking;
+function check(){if(phase!=="idle")return;if(!store.addr||!store.code){dot("");return status("Not set up yet")}
+ let w;asking?.close();try{w=asking=new WebSocket(store.addr)}catch{dot("off");return status("That address is not valid")}
+ const end=(d,t)=>{if(asking!==w)return;asking=null;clearTimeout(late);w.close();if(phase==="idle"){dot(d);status(t)}},late=setTimeout(()=>end("off","Can't reach Alex. Check that Tailscale is on."),8000);
+ w.onopen=()=>w.send(JSON.stringify({type:"auth",passcode:store.code,check:true}));w.onmessage=()=>end("on","Connected");w.onclose=e=>end("off",e.code===4401?"Passcode not accepted":"Can't reach Alex. Check that Tailscale is on.")}
+document.addEventListener("visibilitychange",()=>document.visibilityState==="visible"&&check());
 addEventListener("gesturestart",e=>e.preventDefault());
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
@@ -124,7 +134,7 @@ function hear(pcm,rms){if(!ready)return;if(muted){if(!speaking)return;pcm=new In
  push(a);quiet=hot?0:quiet+50;if(quiet<PAUSE_MS)return;
  speaking=false;mine??=bubble("me wait","…");if(busy){finish=true;mood("thinking")}else respond()}
 function on(e){switch(e.type){
- case"session.created":phase="live";t0=Date.now();clock();timer=setInterval(clock,1000);send("session.update",{session:{audio:{input:{format:{type:"audio/pcm",rate:16000}}}}});break;
+ case"session.created":phase="live";dot("on");t0=Date.now();clock();timer=setInterval(clock,1000);send("session.update",{session:{audio:{input:{format:{type:"audio/pcm",rate:16000}}}}});break;
  case"session.updated":ready=busy=true;break;
  case"alex.heard":if(mine){if(e.text){mine.textContent=e.text;mine.classList.remove("wait")}else mine.remove();mine=null;down()}break;
  case"response.output_text.delta":if(!skip){his??=bubble("him");his.textContent+=e.delta;down()}break;
@@ -148,11 +158,12 @@ async function start(){if(phase!=="idle")return;
  try{ws=new WebSocket(store.addr)}catch{return stop("That address is not valid")}
  const me=ws,lost="Can't reach Alex. Check that Tailscale is on.";setTimeout(()=>{if(phase==="starting"&&ws===me)stop(lost)},15000);
  ws.onopen=()=>send("auth",{passcode:store.code});ws.onmessage=m=>on(JSON.parse(m.data));
- ws.onclose=e=>stop({4401:"Passcode not accepted. Paste the setup link again.",4409:"Alex was opened on another device."}[e.code]||(phase==="live"?"The connection dropped. Call again to go on.":lost))}
+ ws.onclose=e=>{dot("off");stop({4401:"Passcode not accepted. Paste the setup link again.",4409:"Alex was opened on another device."}[e.code]||(phase==="live"?"The connection dropped. Call again to go on.":lost))}}
 function stop(why="Call ended"){phase="idle";ready=playing=speaking=false;if(ws){ws.onclose=ws.onmessage=null;ws.close();ws=null}
  stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=null;ctx?.close().catch(()=>{});ctx=line=null;lock?.release();lock=null;level(0);mine?.remove();mine=null;rest();clearInterval(timer);status(why);
  show(false);app.classList.remove("nocap");$("cap").setAttribute("aria-pressed",true);if(!$("log").childElementCount){app.classList.remove("live");$("log").hidden=true;$("hint").hidden=false}}
 function show(on){for(const i of["mute","end","cap"])$(i).hidden=!on;$("call").hidden=$("pills").hidden=on}
 $("call").onclick=start;$("end").onclick=()=>stop();$("cap").onclick=()=>{const off=app.classList.toggle("nocap");$("cap").setAttribute("aria-pressed",!off);down()};
 $("mute").onclick=()=>{muted=!muted;$("mute").setAttribute("aria-pressed",muted);if(muted)level(0)};
+check();
 </script></body></html>
