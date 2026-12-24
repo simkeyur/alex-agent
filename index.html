@@ -70,19 +70,21 @@ const $=id=>document.getElementById(id),app=$("app"),sheet=$("sheet");
 const installed=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.standalone!==undefined&&navigator.maxTouchPoints>1;
 // Setup link: ...#url=wss://host/alex&passcode=... Browsers never send the part after "#" to the web server.
 const tidy=a=>{a=a.trim().replace(/^https:/i,"wss:").replace(/^http:/i,"ws:");if(a&&!/^wss?:/i.test(a))a="wss://"+a;return a.replace(/^(wss?:\/\/[^\/]+)\/?$/i,"$1/alex")};
-const store={get addr(){return localStorage.alexAddr||""},get code(){return localStorage.alexCode||""}};
+// Kept in memory too: iPhone Safari can empty a page's storage right after a link is opened from another app.
+const kept={addr:localStorage.alexAddr||"",code:localStorage.alexCode||"",link:localStorage.alexLink||""},keep=(k,n)=>({get:()=>kept[k],set:v=>{kept[k]=v;try{localStorage[n]=v}catch{}}});
+const store=Object.defineProperties({},{addr:keep("addr","alexAddr"),code:keep("code","alexCode"),link:keep("link","alexLink")});
 function fill(){$("addr").value=store.addr;$("code").value=store.code}
 function take(hash){const h=new URLSearchParams(hash),url=h.get("url"),pass=h.get("passcode");if(!url&&!pass)return false;
- if(url){const a=tidy(url);if(a!==store.addr)localStorage.alexCode="";localStorage.alexAddr=a}   // never hand a saved passcode to a different address
- if(pass)localStorage.alexCode=pass.trim();fill();return true}
+ if(url){const a=tidy(url);if(a!==store.addr)store.code="";store.addr=a}   // never hand a saved passcode to a different address
+ if(pass)store.code=pass.trim();fill();return true}
 function open(tip){$("tip").textContent=tip;const share=!installed&&store.addr&&store.code;$("copy").hidden=!share;$("paste").hidden=!!share;if(!sheet.open)sheet.showModal()}
 const link=()=>"#"+new URLSearchParams({url:store.addr,passcode:store.code});
-const carry=()=>history.replaceState(null,"",location.pathname+(ios&&!installed&&store.addr&&store.code?link():""));   // iPhone's Add to Home Screen saves this address
-function fromLink(){const l=location.hash,fresh=l&&l!==localStorage.alexLink&&take(l.slice(1));if(fresh)localStorage.alexLink=l;carry();   // an installed app starts with its old link every time, so use each link once
+const carry=()=>{if(ios&&!installed&&store.addr&&store.code){store.link=link();history.replaceState(null,"",location.pathname+link())}else history.replaceState(null,"",location.pathname)};   // iPhone's Add to Home Screen saves this address
+function fromLink(){const l=location.hash,fresh=l&&(l!==store.link||!store.code)&&take(l.slice(1));if(fresh)store.link=l;carry();   // an installed app starts with its old link every time, so use each link once
  if(fresh&&!installed)open(ios?"This phone is set up. Now tap Share, then Add to Home Screen. Alex will open there already connected.":"This browser is set up. You can also install Alex from the browser menu.")}
 fill();fromLink();addEventListener("hashchange",fromLink);
-$("addr").onchange=()=>{const a=$("addr").value=tidy($("addr").value);if(a!==store.addr){localStorage.alexAddr=a;localStorage.alexCode="";$("code").value=""}};
-$("code").onchange=()=>localStorage.alexCode=$("code").value.trim();
+$("addr").onchange=()=>{const a=$("addr").value=tidy($("addr").value);if(a!==store.addr){store.addr=a;store.code="";$("code").value=""}};
+$("code").onchange=()=>store.code=$("code").value.trim();
 $("setup").onclick=()=>open(store.code?"Connected details are saved on this device.":"Copy the setup link from your Mac, then paste it here.");$("done").onclick=()=>sheet.close();sheet.onclose=()=>{carry();check()};
 $("paste").onclick=async()=>{try{const t=await navigator.clipboard.readText();if(take(t.split("#")[1]||"")){sheet.close()}else $("tip").textContent="That is not an Alex setup link. Copy it again, then paste."}catch{$("tip").textContent="Pasting was not allowed. Type the address and passcode below."}};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname+link());$("copy").textContent="Copied"}catch{$("tip").textContent="Copying was not allowed. Open the setup link again in the app's browser."}setTimeout(()=>$("copy").textContent="Copy setup link",2500)};
