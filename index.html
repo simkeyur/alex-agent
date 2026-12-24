@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' wss: ws://localhost:*; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#2a1106"><title>Saarthi</title>
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#2a1106"><title>Alex</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Saarthi"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Alex"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{color-scheme:dark;--level:0;--fg:#fff;--dim:#ffe9d8c4;--go:#30d158;--end:#ff3b30;--warm:#ffc48a;--rim:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #ffffff14,inset 0 0 0 .5px #ffffff38}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;background:#2a1106;color:var(--fg);font:17px/1.4 -apple-system,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
-/* Same call screen as Lisa, in dark orange. The backdrop brightens while Saarthi speaks. */
+/* Same call screen as Lisa, in dark orange. The backdrop brightens while Alex speaks. */
 #bg,#bg::after{position:absolute;inset:0;background:radial-gradient(95vmax 60vmax at 12% 4%,#d9661c 0,transparent 62%),radial-gradient(80vmax 60vmax at 108% 34%,#94330f 0,transparent 60%),radial-gradient(90vmax 60vmax at 40% 108%,#a8480f 0,transparent 62%),#2a1106}
 #bg::after{content:"";background:radial-gradient(70vmax 46vmax at 50% 24%,#ff9a3f 0,transparent 66%),radial-gradient(70vmax 50vmax at 90% 92%,#d1481a 0,transparent 60%);opacity:0;transition:opacity .7s}
 #bg:has(~main #face.speaking)::after{opacity:.75}
@@ -44,9 +44,9 @@ input{width:100%;margin-top:6px;padding:14px 16px;border-radius:16px;border:0;ba
 @media(prefers-reduced-transparency:reduce){.glass,#face{background:#7a3514;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){*,::after{transition:none!important}}
 </style></head><body><div id="bg" aria-hidden="true"></div><main id="app">
-<header><p id="status" role="status">Personal assistant</p><h1>Saarthi</h1></header>
-<div id="face" aria-hidden="true">S</div>
-<p id="hint">Tap Call and just speak. You can interrupt him any time.</p>
+<header><p id="status" role="status">Personal assistant</p><h1>Alex</h1></header>
+<div id="face" aria-hidden="true">A</div>
+<p id="hint">Tap Call and just speak. You can interrupt her any time.</p>
 <div id="log" aria-live="polite" hidden></div>
 <div class="keys">
 <button class="key" id="mute" aria-pressed="false" hidden><i class="glass"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5.5-3a5.5 5.5 0 0 1-11 0H5a7 7 0 0 0 6.2 6.95V22h1.6v-3.05A7 7 0 0 0 19 12z"/></svg></i><span>Mute</span></button>
@@ -58,7 +58,7 @@ input{width:100%;margin-top:6px;padding:14px 16px;border-radius:16px;border:0;ba
 </main>
 <dialog id="sheet" class="glass" aria-labelledby="st"><h2 id="st">Connection</h2><p id="tip"></p>
 <button class="wide" id="paste">Paste setup link</button><button class="wide" id="copy" hidden>Copy setup link</button>
-<label>Address<input id="addr" placeholder="wss://your-device.ts.net/saarthi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+<label>Address<input id="addr" placeholder="wss://your-device.ts.net/alex" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
 <label>Passcode<input id="code" type="password" autocomplete="off"></label>
 <button id="done">Done</button></dialog>
 <dialog id="mem" class="glass" aria-labelledby="mt"><h2 id="mt">Memory</h2><p id="mtip" role="status"></p><div id="facts"></div>
@@ -67,29 +67,29 @@ input{width:100%;margin-top:6px;padding:14px 16px;border-radius:16px;border:0;ba
 <script>
 const $=id=>document.getElementById(id),app=$("app"),sheet=$("sheet");
 const installed=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,ios=/iP(hone|ad|od)/.test(navigator.userAgent);
-// Setup link: ...#url=wss://host/saarthi&passcode=... Browsers never send the part after "#" to the web server.
-const tidy=a=>{a=a.trim().replace(/^https:/i,"wss:").replace(/^http:/i,"ws:");if(a&&!/^wss?:/i.test(a))a="wss://"+a;return a.replace(/^(wss?:\/\/[^\/]+)\/?$/i,"$1/saarthi")};
-const store={get addr(){return localStorage.saarthiAddr||""},get code(){return localStorage.saarthiCode||""}};
+// Setup link: ...#url=wss://host/alex&passcode=... Browsers never send the part after "#" to the web server.
+const tidy=a=>{a=a.trim().replace(/^https:/i,"wss:").replace(/^http:/i,"ws:");if(a&&!/^wss?:/i.test(a))a="wss://"+a;return a.replace(/^(wss?:\/\/[^\/]+)\/?$/i,"$1/alex")};
+const store={get addr(){return localStorage.alexAddr||""},get code(){return localStorage.alexCode||""}};
 function fill(){$("addr").value=store.addr;$("code").value=store.code}
 function take(hash){const h=new URLSearchParams(hash),url=h.get("url"),pass=h.get("passcode");if(!url&&!pass)return false;
- if(url){const a=tidy(url);if(a!==store.addr)localStorage.saarthiCode="";localStorage.saarthiAddr=a}   // never hand a saved passcode to a different address
- if(pass)localStorage.saarthiCode=pass.trim();fill();return true}
+ if(url){const a=tidy(url);if(a!==store.addr)localStorage.alexCode="";localStorage.alexAddr=a}   // never hand a saved passcode to a different address
+ if(pass)localStorage.alexCode=pass.trim();fill();return true}
 function open(tip){$("tip").textContent=tip;const share=!installed&&store.addr&&store.code;$("copy").hidden=!share;$("paste").hidden=!!share;if(!sheet.open)sheet.showModal()}
 function fromLink(){if(!location.hash)return;const ok=take(location.hash.slice(1));history.replaceState(null,"",location.pathname);
- if(ok&&!installed)open(ios?"This browser is set up. For the app: tap Copy setup link, then Share, then Add to Home Screen. Open Saarthi there and tap Paste setup link.":"This browser is set up. You can also install Saarthi from the browser menu.")}
+ if(ok&&!installed)open(ios?"This browser is set up. For the app: tap Copy setup link, then Share, then Add to Home Screen. Open Alex there and tap Paste setup link.":"This browser is set up. You can also install Alex from the browser menu.")}
 fill();fromLink();addEventListener("hashchange",fromLink);
-$("addr").onchange=()=>{const a=$("addr").value=tidy($("addr").value);if(a!==store.addr){localStorage.saarthiAddr=a;localStorage.saarthiCode="";$("code").value=""}};
-$("code").onchange=()=>localStorage.saarthiCode=$("code").value.trim();
+$("addr").onchange=()=>{const a=$("addr").value=tidy($("addr").value);if(a!==store.addr){localStorage.alexAddr=a;localStorage.alexCode="";$("code").value=""}};
+$("code").onchange=()=>localStorage.alexCode=$("code").value.trim();
 $("setup").onclick=()=>open(store.code?"Connected details are saved on this device.":"Copy the setup link from your Mac, then paste it here.");$("done").onclick=()=>sheet.close();
-$("paste").onclick=async()=>{try{const t=await navigator.clipboard.readText();if(take(t.split("#")[1]||"")){sheet.close();status("Ready to call")}else $("tip").textContent="That is not a Saarthi setup link. Copy it again, then paste."}catch{$("tip").textContent="Pasting was not allowed. Type the address and passcode below."}};
+$("paste").onclick=async()=>{try{const t=await navigator.clipboard.readText();if(take(t.split("#")[1]||"")){sheet.close();status("Ready to call")}else $("tip").textContent="That is not a Alex setup link. Copy it again, then paste."}catch{$("tip").textContent="Pasting was not allowed. Type the address and passcode below."}};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname+"#"+new URLSearchParams({url:store.addr,passcode:store.code}));$("copy").textContent="Copied"}catch{$("tip").textContent="Copying was not allowed. Open the setup link again in the app's browser."}setTimeout(()=>$("copy").textContent="Copy setup link",2500)};
-// Memory: what Saarthi has learned, over a short connection of its own. Changes save at once.
+// Memory: what Alex has learned, over a short connection of its own. Changes save at once.
 let mws,armed=0;const tell=(type,x={})=>mws?.readyState===1&&mws.send(JSON.stringify({type,...x}));
 function facts(e){const L=e.facts;$("mtip").textContent=(L.length?"Tap a line to change it.":"Nothing stored yet.")+(e.waiting?" Still sorting your last conversation.":"");$("erase").hidden=!L.length&&!e.waiting;
  $("facts").replaceChildren(...L.map(f=>{const d=document.createElement("div"),t=document.createElement("textarea"),b=document.createElement("button");d.className="fact";t.value=f.text;t.maxLength=400;t.rows=Math.ceil(f.text.length/30);t.setAttribute("aria-label","Memory");t.onchange=()=>t.value.trim()?tell("memory.save",{id:f.id,text:t.value}):t.value=f.text;b.textContent="Forget";b.setAttribute("aria-label","Forget: "+f.text);b.onclick=()=>tell("memory.forget",{id:f.id});d.append(t,b);return d}))}
-$("memo").onclick=()=>{if(!store.addr||!store.code)return open("Connect first, then you can see what he remembers.");$("facts").textContent="";$("erase").hidden=true;$("mtip").textContent="Loading…";$("mem").showModal();
+$("memo").onclick=()=>{if(!store.addr||!store.code)return open("Connect first, then you can see what she remembers.");$("facts").textContent="";$("erase").hidden=true;$("mtip").textContent="Loading…";$("mem").showModal();
  const w=mws=new WebSocket(store.addr);w.onopen=()=>{w.send(JSON.stringify({type:"auth",passcode:store.code}));w.send(JSON.stringify({type:"memory.list"}))};w.onmessage=m=>{const e=JSON.parse(m.data);if(e.type==="memory.facts")facts(e)};
- w.onclose=e=>{if(mws===w){mws=null;$("mtip").textContent=e.code===4401?"Passcode not accepted.":"Can't reach Saarthi. Check that Tailscale is on.";$("erase").hidden=true}}};
+ w.onclose=e=>{if(mws===w){mws=null;$("mtip").textContent=e.code===4401?"Passcode not accepted.":"Can't reach Alex. Check that Tailscale is on.";$("erase").hidden=true}}};
 $("fact").onchange=()=>{const t=$("fact").value.trim();if(t&&tell("memory.save",{text:t})!==false)$("fact").value=""};
 $("erase").onclick=()=>{if(Date.now()-armed<4000){armed=0;$("erase").textContent="Erase everything";tell("memory.erase")}else{armed=Date.now();$("erase").textContent="Tap again to erase for good";setTimeout(()=>$("erase").textContent="Erase everything",4000)}};
 $("mdone").onclick=()=>$("mem").close();$("mem").onclose=()=>{const w=mws;mws=null;w?.close()};
@@ -126,7 +126,7 @@ function hear(pcm,rms){if(!ready)return;if(muted){if(!speaking)return;pcm=new In
 function on(e){switch(e.type){
  case"session.created":phase="live";t0=Date.now();clock();timer=setInterval(clock,1000);send("session.update",{session:{audio:{input:{format:{type:"audio/pcm",rate:16000}}}}});break;
  case"session.updated":ready=busy=true;break;
- case"saarthi.heard":if(mine){if(e.text){mine.textContent=e.text;mine.classList.remove("wait")}else mine.remove();mine=null;down()}break;
+ case"alex.heard":if(mine){if(e.text){mine.textContent=e.text;mine.classList.remove("wait")}else mine.remove();mine=null;down()}break;
  case"response.output_text.delta":if(!skip){his??=bubble("him");his.textContent+=e.delta;down()}break;
  case"response.output_audio.delta":if(!skip){const r=atob(e.delta),p=new Int16Array(r.length>>1);for(let i=0;i<p.length;i++)p[i]=r.charCodeAt(2*i)|r.charCodeAt(2*i+1)<<8;line.port.postMessage(p)}break;
  case"response.done":busy=skip=false;his=null;flush();if(!playing&&!speaking&&!busy)rest();break;
@@ -146,9 +146,9 @@ async function start(){if(phase!=="idle")return;
  stream.getAudioTracks()[0].onended=()=>stop("The microphone stopped. Call again to go on.");
  navigator.wakeLock?.request("screen").then(l=>phase==="idle"?l.release():lock=l).catch(()=>{});
  try{ws=new WebSocket(store.addr)}catch{return stop("That address is not valid")}
- const me=ws,lost="Can't reach Saarthi. Check that Tailscale is on.";setTimeout(()=>{if(phase==="starting"&&ws===me)stop(lost)},15000);
+ const me=ws,lost="Can't reach Alex. Check that Tailscale is on.";setTimeout(()=>{if(phase==="starting"&&ws===me)stop(lost)},15000);
  ws.onopen=()=>send("auth",{passcode:store.code});ws.onmessage=m=>on(JSON.parse(m.data));
- ws.onclose=e=>stop({4401:"Passcode not accepted. Paste the setup link again.",4409:"Saarthi was opened on another device."}[e.code]||(phase==="live"?"The connection dropped. Call again to go on.":lost))}
+ ws.onclose=e=>stop({4401:"Passcode not accepted. Paste the setup link again.",4409:"Alex was opened on another device."}[e.code]||(phase==="live"?"The connection dropped. Call again to go on.":lost))}
 function stop(why="Call ended"){phase="idle";ready=playing=speaking=false;if(ws){ws.onclose=ws.onmessage=null;ws.close();ws=null}
  stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=null;ctx?.close().catch(()=>{});ctx=line=null;lock?.release();lock=null;level(0);mine?.remove();mine=null;rest();clearInterval(timer);status(why);
  show(false);app.classList.remove("nocap");$("cap").setAttribute("aria-pressed",true);if(!$("log").childElementCount){app.classList.remove("live");$("log").hidden=true;$("hint").hidden=false}}
