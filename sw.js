@@ -1,5 +1,5 @@
 // Keeps the app opening without a connection. Always tries the network first, so updates show up right away. Never sees conversations.
-const CACHE="alex-1",FILES=["./","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
+const CACHE="alex-2",FILES=["./","manifest.webmanifest","alex-192.png","alex-512.png","alex-180.png","alex.webp"];
 addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>skipWaiting())));
 addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("alex-")&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;

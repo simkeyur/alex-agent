@@ -6,7 +6,7 @@
 // iPhone gives an installed app empty storage of its own. Without a manifest it installs the current address, setup link included, so the app opens already set up.
 if(navigator.standalone===undefined){const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.append(l)}
 </script>
-<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="alex-192.png"><link rel="apple-touch-icon" href="alex-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Alex"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
 :root{color-scheme:dark;--level:0;--fg:#fff;--dim:#ffe9d8c4;--go:#30d158;--end:#ff3b30;--warm:#ffc48a;--rim:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #ffffff14,inset 0 0 0 .5px #ffffff38}
@@ -17,9 +17,9 @@ body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;ba
 main{position:relative;height:100%;max-width:430px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 24px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 header{text-align:center}.line{display:flex;align-items:center;justify-content:center;gap:8px}#dot{flex:none;width:9px;height:9px;border-radius:50%;background:#8e8e93;transition:background .3s}#dot.on{background:var(--go);box-shadow:0 0 8px #30d158b3}#dot.off{background:var(--end)}#status{margin:0;color:var(--dim);font-weight:500;font-variant-numeric:tabular-nums;min-height:24px;text-wrap:balance}
 h1{font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.02em;margin:2px 0 0}
-.glass,#face{background:linear-gradient(155deg,#ffffff42,#ffffff17 55%,#ffffff24);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);box-shadow:var(--rim),0 10px 30px #0000002e}
-#face{background:radial-gradient(circle at 32% 18%,#ffb673,#e8650f 46%,#6b2606);width:148px;height:148px;margin:34px auto 0;border-radius:50%;display:grid;place-items:center;font-size:62px;font-weight:500;outline:0 solid transparent;transition:outline .25s,transform .09s linear;transform:scale(calc(1 + var(--level)*.07))}
-.live #face{width:76px;height:76px;font-size:32px;margin-top:16px}.live.nocap #face{width:148px;height:148px;font-size:62px;margin-top:34px}
+.glass{background:linear-gradient(155deg,#ffffff42,#ffffff17 55%,#ffffff24);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);box-shadow:var(--rim),0 10px 30px #0000002e}
+#face img{display:block;width:100%;height:100%;border-radius:50%;pointer-events:none}#face{width:190px;height:190px;margin:26px auto 0;border-radius:50%;display:grid;place-items:center;font-size:62px;font-weight:500;outline:0 solid transparent;transition:outline .25s,transform .09s linear;transform:scale(calc(1 + var(--level)*.07))}
+.live #face{width:104px;height:104px;margin-top:22px}.live.nocap #face{width:190px;height:190px;margin-top:30px}
 #face.hearing{outline:4px solid var(--go);outline-offset:5px}#face.thinking{outline:4px solid #ffffff70;outline-offset:5px}#face.speaking{outline:4px solid var(--warm);outline-offset:5px}
 #hint{text-align:center;color:var(--dim);margin:28px auto 0;max-width:29ch;text-wrap:balance}
 #log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:16px -6px 20px;padding:20px 6px 4px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none;-webkit-mask:linear-gradient(transparent,#000 28px);mask:linear-gradient(transparent,#000 28px)}
@@ -42,11 +42,11 @@ input{width:100%;margin-top:6px;padding:14px 16px;border-radius:16px;border:0;ba
 #done,#mdone{width:100%;margin-top:20px;padding:15px;border:0;border-radius:99px;background:#fff;color:#111;font:600 17px/1 -apple-system,system-ui,sans-serif;cursor:pointer}
 :focus-visible{outline:3px solid var(--warm);outline-offset:3px}
 @media(max-height:640px){main{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(18px + env(safe-area-inset-bottom))}h1{font-size:36px}#face{width:104px;height:104px;margin-top:18px}.live #face{display:none}.live.nocap #face{display:grid;width:104px;height:104px}#hint{margin-top:18px}.key,.key i{width:68px}.key i{height:68px}}
-@media(prefers-reduced-transparency:reduce){.glass,#face{background:#3a3a3c;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){.glass{background:#3a3a3c;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){*,::after{transition:none!important}}
 </style></head><body><main id="app">
 <header><div class="line"><i id="dot"></i><p id="status" role="status">Personal assistant</p></div><h1>Alex</h1></header>
-<div id="face" aria-hidden="true">A</div>
+<div id="face" aria-hidden="true"><img src="alex.webp" alt="" draggable="false"></div>
 <p id="hint">Tap Call and just speak. You can interrupt her any time.</p>
 <div id="log" aria-live="polite" hidden></div>
 <div class="keys">
