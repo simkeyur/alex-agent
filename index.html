@@ -25,7 +25,7 @@ h1{font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.02em;margin:2
 #log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:16px -6px 20px;padding:20px 6px 4px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none;-webkit-mask:linear-gradient(transparent,#000 28px);mask:linear-gradient(transparent,#000 28px)}
 #log::-webkit-scrollbar{display:none}#log>:first-child{margin-top:auto}.nocap #log{visibility:hidden}
 .say{font-size:20px;line-height:1.32;font-weight:500;letter-spacing:-.01em;padding:0 4px;text-wrap:pretty}
-.me{align-self:flex-end;max-width:84%;text-align:right;font-size:17px;line-height:1.35;color:var(--dim);padding:0 4px;overflow-wrap:anywhere}.oops{text-align:center;color:var(--dim);font-size:15px}
+.me{align-self:flex-end;max-width:84%;text-align:right;font-size:17px;line-height:1.35;color:var(--dim);padding:0 4px;overflow-wrap:anywhere}.from{padding:0 4px;margin-top:-6px;color:#ffffff99;font-size:14px;overflow-wrap:anywhere}.from a{color:inherit}.oops{text-align:center;color:var(--dim);font-size:15px}
 .keys{display:flex;justify-content:center;gap:30px;margin-top:auto}.live .keys{margin-top:0}
 .key{display:flex;flex-direction:column;align-items:center;gap:8px;width:78px;padding:0;background:none;border:0;color:var(--fg);font:500 14px/1.2 -apple-system,system-ui,sans-serif;cursor:pointer}
 .key i{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;transition:transform .15s,background .2s}.key:active i{transform:scale(.93)}.key svg{width:33px;height:33px;fill:currentColor}
@@ -140,6 +140,7 @@ function on(e){switch(e.type){
  case"session.updated":ready=busy=true;break;
  case"alex.heard":if(mine){if(e.text){mine.textContent=e.text;mine.classList.remove("wait")}else mine.remove();mine=null;down()}break;
  case"response.output_text.delta":if(!skip){his??=bubble("him");his.textContent+=e.delta;down()}break;
+ case"alex.sources":if(!skip){const d=bubble("from");d.append("From ");e.sources.forEach((x,i)=>{const a=document.createElement("a");a.textContent=x.title;if(/^https:/.test(x.url))a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";d.append(i?", ":"",a)});down()}break;
  case"response.output_audio.delta":if(!skip){const r=atob(e.delta),p=new Int16Array(r.length>>1);for(let i=0;i<p.length;i++)p[i]=r.charCodeAt(2*i)|r.charCodeAt(2*i+1)<<8;line.port.postMessage(p)}break;
  case"response.done":busy=skip=false;his=null;flush();if(!playing&&!speaking&&!busy)rest();break;
  case"error":bubble("oops","Something went wrong: "+(e.error?.message||"unknown")+".")}}
