@@ -1,0 +1,104 @@
+[
+ {
+  "id": "moon-lantern",
+  "title": "The Moon's Lantern",
+  "about": "A little firefly helps the moon",
+  "icon": "🌙",
+  "color": "#3b3f8f",
+  "text": [
+   "Once upon a time, at the edge of a quiet green forest, there lived a very small firefly named Pip.",
+   "All the other fireflies had big, bright lights. Pip had a tiny one. It was no bigger than a grain of rice. \"What can I do with such a little light?\" Pip would sigh.",
+   "One night, the forest grew very dark. Pip looked up. The moon was not there! Behind a cloud, somebody was sniffling. \"Hello?\" called Pip. \"Is that you, Moon?\"",
+   "\"Yes,\" whispered the moon. \"A thick, sleepy cloud has wrapped itself around me. I cannot find my way out, and all the animals are waiting for me to say good night.\"",
+   "Pip felt a little scared. The sky was so high, and Pip was so small. But Pip took a deep breath, and began to fly. Up past the bushes. Up past the owls. Up past the tallest tree.",
+   "Inside the cloud, everything was soft and gray. Pip's tiny light went blink. Blink. Blink. \"I see you!\" cried the moon. \"I see your little light!\"",
+   "\"Follow me,\" said Pip. And slowly, slowly, the great big moon followed the little firefly. They went over a puff of cloud, and under a puff of cloud, until they came out into the clear night sky.",
+   "Silver light poured down over the forest. The rabbits yawned. The deer lay down in the soft grass. A baby owl closed one eye, and then the other.",
+   "\"Thank you, Pip,\" said the moon. \"In the dark, even the smallest light is a wonderful thing.\"",
+   "Pip floated all the way home, curled up on a cool green leaf, and glowed a warm and happy glow. Blink. Blink. Blink.",
+   "And high above, the moon smiled down at the forest, and at Pip, and at you. Good night, little light. Good night."
+  ],
+  "starts": [
+   0.0,
+   9.0,
+   23.0,
+   39.3,
+   52.2,
+   70.2,
+   84.5,
+   101.0,
+   114.0,
+   122.3,
+   133.2
+  ],
+  "seconds": 144
+ },
+ {
+  "id": "elephant-whisper",
+  "title": "The Elephant Who Could Not Whisper",
+  "about": "Tara learns to be soft and quiet",
+  "icon": "🐘",
+  "color": "#2f6f62",
+  "text": [
+   "Far away, beside a wide and lazy river, there lived a young elephant named Tara. Tara was kind, and Tara was clever. But Tara was very, very loud.",
+   "When she laughed, the mangoes fell from the trees. When she sneezed, the monkeys held on to their hats. And when she tried to whisper, it came out like a trumpet.",
+   "One evening, a tiny lost bird landed on a branch beside her. It was shaking. \"Oh, you poor thing!\" said Tara. But her voice was so big that the little bird hid under a leaf.",
+   "Tara felt sad. She walked to the river, where the old turtle was resting on a warm stone. \"Turtle,\" she said, \"how can I be quiet?\"",
+   "The old turtle smiled. \"Do not try to push your voice down,\" he said. \"Just breathe. Breathe in, like you are smelling a flower. Breathe out, like you are cooling your soup.\"",
+   "So Tara breathed in, and smelled the flower. And Tara breathed out, and cooled the soup. She did it once. She did it twice. She did it three times. Her ears grew soft. Her shoulders grew soft. Even her tail grew soft.",
+   "Then she walked back to the tree, on slow and gentle feet. \"Hello, little one,\" she said. And it was a whisper. A real whisper, as soft as the wind in the grass.",
+   "The little bird peeked out. Then it hopped onto Tara's head, and tucked itself behind her big warm ear. \"I know where your nest is,\" whispered Tara. \"I will take you home.\"",
+   "Through the tall grass they went. Past the sleeping monkeys. Past the sleeping mangoes. All the way to a cozy nest, where a mother bird was waiting with open wings.",
+   "That night, Tara lay down beside the river. She breathed in, and smelled the flower. She breathed out, and cooled the soup.",
+   "Now you can try it, too. Breathe in, and smell the flower. Breathe out, and cool the soup. Good night, Tara. Good night, little bird. And good night to you."
+  ],
+  "starts": [
+   0.0,
+   14.9,
+   28.7,
+   44.6,
+   56.0,
+   70.5,
+   91.5,
+   106.2,
+   120.3,
+   133.8,
+   144.8
+  ],
+  "seconds": 158
+ },
+ {
+  "id": "sleepy-train",
+  "title": "The Sleepy Little Train",
+  "about": "The last ride of the day to Dreamland",
+  "icon": "🚂",
+  "color": "#8a4b2f",
+  "text": [
+   "At the very end of the day, when the sky turns purple and the first star comes out, a little blue train rolls out of the station. Its name is Dozy, and it goes to only one place. It goes to Dreamland.",
+   "\"All aboard!\" calls Dozy, in a soft and sleepy voice. Choo, choo. The wheels begin to turn, nice and slow.",
+   "At the first stop, a teddy bear is waiting with a blanket. \"Is there room for me?\" asks the bear. \"There is always room,\" says Dozy. And the bear climbs in, and sits down by the window.",
+   "At the second stop, three little ducks are waiting in their pajamas. \"Is there room for us?\" ask the ducks. \"There is always room,\" says Dozy. And in they hop. One. Two. Three.",
+   "At the third stop, there is a very tall giraffe with a very long scarf. \"Is there room for me?\" asks the giraffe. Dozy thinks for a moment. Then Dozy opens the roof, so the giraffe can look at the stars. \"There is always room,\" says Dozy.",
+   "The train rolls over the hills, and past the quiet farms. In one house, a light goes out. In another house, a light goes out. The whole world is getting ready for bed.",
+   "The bear shares the blanket with the ducks. The ducks lean on the bear. The giraffe tells them the names of the stars, very quietly, until everybody has forgotten what comes next.",
+   "The wheels go slower now. And slower. And slower still. Down one last hill, soft as a pillow, and into a station made of clouds.",
+   "\"Dreamland,\" whispers Dozy. But nobody answers. The bear is asleep. The ducks are asleep. Even the tall giraffe is asleep, with stars all around his head.",
+   "Dozy smiles, and turns down the little lamp. \"There is one more seat,\" says the train. \"It is warm, and it is cozy, and it is just for you.\"",
+   "So close your eyes, and climb aboard. There is always room. Good night, little train. Good night, Dreamland. Good night."
+  ],
+  "starts": [
+   0.0,
+   17.9,
+   28.7,
+   44.8,
+   61.0,
+   81.7,
+   96.7,
+   110.8,
+   124.2,
+   138.6,
+   151.5
+  ],
+  "seconds": 164
+ }
+]
