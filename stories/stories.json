@@ -1,6 +1,7 @@
 [
  {
   "id": "festival-lamps",
+  "group": "General",
   "title": "Ruby and the Night of a Thousand Lamps",
   "about": "Sharing your light",
   "icon": "🪔",
@@ -35,6 +36,7 @@
  },
  {
   "id": "monkey-sweets",
+  "group": "General",
   "title": "Charlie Monkey and the Missing Sweets",
   "about": "Telling the truth",
   "icon": "🐒",
@@ -69,6 +71,7 @@
  },
  {
   "id": "peacock-rain",
+  "group": "General",
   "title": "The Peacock Who Forgot to Dance",
   "about": "You are special just as you are",
   "icon": "🦚",
@@ -103,6 +106,7 @@
  },
  {
   "id": "camel-ant",
+  "group": "General",
   "title": "Big George and Tiny Penny",
   "about": "Even small friends can help",
   "icon": "🐪",
@@ -137,6 +141,7 @@
  },
  {
   "id": "kite-day",
+  "group": "General",
   "title": "Lucy, Sam and the Biggest Kite",
   "about": "Working together",
   "icon": "🪁",
@@ -171,6 +176,7 @@
  },
  {
   "id": "moon-lantern",
+  "group": "General",
   "title": "The Moon's Lantern",
   "about": "A little firefly helps the moon",
   "icon": "🌙",
@@ -205,6 +211,7 @@
  },
  {
   "id": "elephant-whisper",
+  "group": "General",
   "title": "The Elephant Who Could Not Whisper",
   "about": "Tara learns to be soft and quiet",
   "icon": "🐘",
@@ -239,6 +246,7 @@
  },
  {
   "id": "sleepy-train",
+  "group": "General",
   "title": "The Sleepy Little Train",
   "about": "The last ride of the day to Dreamland",
   "icon": "🚂",
