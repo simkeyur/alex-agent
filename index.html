@@ -207,7 +207,8 @@ tape.ontimeupdate=()=>{if(!tale||tape.readyState<1||tape.paused&&tape.currentTim
  let i=tale.starts.findLastIndex(x=>x<=t+.2);if(i!==at1){at1=i;$("pages").className="on";[...$("pages").children].forEach((p,k)=>p.classList.toggle("now",k===i));$("pages").children[i]?.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});mark()}};
 tape.onended=()=>{mark();at1=-1;$("pages").className="";$("tsay").textContent="The end. Good night."};
 $("tbar").oninput=()=>jump(+$("tbar").value);
-$("ktales").onclick=async()=>{T.showModal();if(!tales){$("shelf").textContent="Loading…";try{const r=await fetch("stories/stories.json");if(!r.ok)throw 0;tales=await r.json()}catch{tales=null;return void($("shelf").textContent="Could not load the stories. Check the connection.")}}shelf()};
+$("ktales").onclick=async()=>{T.showModal();if(tales)shelf();else $("shelf").textContent="Loading…";
+ try{const r=await fetch("stories/stories.json",{cache:"no-cache"});if(!r.ok)throw 0;tales=await r.json();if(!tale)shelf()}catch{if(!tales)$("shelf").textContent="Could not load the stories. Check the connection."}};   // asked for anew each time, or the phone keeps showing an old list
 $("tback").onclick=()=>tale?(mark(),shelf()):T.close();T.oncancel=e=>{if(tale){e.preventDefault();$("tback").click()}};T.onclose=()=>{mark();tape.pause()};
 // Kids mode: the Jetson gives such a call none of the owner's information. Here the menu is swapped for a lock with a PIN. It stays on when the app is closed.
 let tries=0,wait=0,forgot=false;function saved(k,v){try{if(v===undefined)return localStorage.getItem(k)||"";localStorage.setItem(k,v)}catch{return""}}
