@@ -34,7 +34,7 @@ h1{font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.02em;margin:2
 .key[aria-pressed=true] i{background:#fff;color:#111}
 #mem{max-height:calc(100% - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain}
 #about{width:100%;box-sizing:border-box;field-sizing:content;min-height:9em;max-height:46dvh;resize:none;border:0;border-radius:16px;padding:12px 14px;background:#0000003d;color:var(--fg);font:16px/1.45 -apple-system,system-ui,sans-serif;-webkit-user-select:text;user-select:text}
-.chips{display:flex;justify-content:center;gap:2px;margin-top:6px}.chips[hidden]{display:none}.chips button{border:0;background:none;padding:6px 4px;min-height:44px;cursor:pointer;color:#ffffffa6;font:500 14px/1 -apple-system,system-ui,sans-serif}.chips span{display:block;padding:8px 14px;border-radius:99px;border:1px solid #ffffff38}.chips button[aria-pressed=true] span{background:#ffffff24;border-color:transparent;color:#fff}#web span,#web[aria-pressed=true] span{display:flex;align-items:center;gap:7px;background:#ffffff24;border-color:transparent;color:#fff}#web i{width:8px;height:8px;border-radius:50%;background:var(--end)}#web[aria-pressed=true] i{background:var(--go)}
+.chips{display:flex;justify-content:center;gap:2px;margin-top:6px}.chips[hidden]{display:none}.chips button,.key{touch-action:manipulation}.chips button{border:0;background:none;padding:6px 4px;min-height:44px;cursor:pointer;color:#ffffffa6;font:500 14px/1 -apple-system,system-ui,sans-serif}.chips span{display:block;padding:8px 14px;border-radius:99px;border:1px solid #ffffff38}.chips button[aria-pressed=true] span{background:#ffffff24;border-color:transparent;color:#fff}#web span,#web[aria-pressed=true] span{display:flex;align-items:center;gap:7px;background:#ffffff24;border-color:transparent;color:#fff}#web i{width:8px;height:8px;border-radius:50%;background:var(--end)}#web[aria-pressed=true] i{background:var(--go)}
 #ids{max-height:calc(100dvh - 60px - env(safe-area-inset-top));overflow-y:auto}#list button{display:block;width:100%;text-align:left;margin-top:10px;padding:13px 16px;border:0;border-radius:18px;background:#0000003d;color:var(--fg);font:500 16px/1.35 -apple-system,system-ui,sans-serif;cursor:pointer}#list small{display:block;color:var(--dim);font-size:14px;overflow-wrap:anywhere}#list .new small:last-child{color:#ffb340}
 select{width:100%;margin-top:6px;padding:14px 16px;border-radius:16px;border:0;background:#0000003d;color:var(--fg);font:16px/1.3 -apple-system,system-ui,sans-serif;-webkit-appearance:none;appearance:none}#src{display:block;margin-top:14px;text-align:center;color:var(--fg)}#src[hidden]{display:none}
 .pills{display:flex;justify-content:center;gap:8px;margin-top:26px}.pill{border:0;color:var(--fg);font:500 15px/1 -apple-system,system-ui,sans-serif;padding:14px 16px;white-space:nowrap;border-radius:99px;cursor:pointer}
@@ -174,6 +174,7 @@ function on(e){switch(e.type){
  case"session.updated":ready=busy=true;send("alex.web",{on:web});break;
  case"alex.heard":if(mine){if(e.text){mine.textContent=e.text;mine.classList.remove("wait")}else mine.remove();mine=null;down()}break;
  case"alex.by":by=e.by;break;
+ case"alex.web":if(e.said)setWeb(e.on);break;   // switched by voice
  case"response.output_text.delta":if(!skip){his??=bubble("him");his.classList.toggle("paid",by==="gemini");his.textContent+=e.delta;down()}break;
  case"alex.sources":if(!skip){const d=bubble("from"+(by==="gemini"?" paid":""));d.append(by==="gemini"?"Gemini, from ":"From ");shown=true;e.sources.forEach((x,i)=>{const a=document.createElement("a");a.textContent=x.title;if(/^https:/.test(x.url))a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";d.append(i?", ":"",a)});down()}break;
  case"response.output_audio.delta":if(!skip){const r=atob(e.delta),p=new Int16Array(r.length>>1);for(let i=0;i<p.length;i++)p[i]=r.charCodeAt(2*i)|r.charCodeAt(2*i+1)<<8;line.port.postMessage(p)}break;
@@ -218,7 +219,10 @@ function quietBox(){voiceBox?.pause();if(voiceBox)voiceBox.srcObject=null;relay=
 // Web search is the only thing that uses Gemini. Keya starts every call with it off and blocks it on the Jetson; this tells her otherwise.
 let web=false;try{web=localStorage.getItem("alexWeb")==="on"}catch{}
 function showWeb(){$("web").setAttribute("aria-pressed",web);}showWeb();
-$("web").onclick=()=>{web=!web;try{localStorage.setItem("alexWeb",web?"on":"off")}catch{}showWeb();if(ready)send("alex.web",{on:web})};
-$("mute").onclick=()=>{muted=!muted;$("mute").setAttribute("aria-pressed",muted);if(muted)level(0)};
+function setWeb(on){web=on;try{localStorage.setItem("alexWeb",web?"on":"off")}catch{}showWeb()}
+// The iPhone drops clicks while the screen is changing, and in a call it always is. So these act as soon as the finger lands; click remains for the keyboard.
+const tap=(id,f)=>{$(id).onpointerdown=e=>{if(e.button===0){e.preventDefault();f()}};$(id).onclick=e=>{if(e.detail===0)f()}};
+tap("web",()=>{setWeb(!web);if(ready)send("alex.web",{on:web})});tap("cap",$("cap").onclick);
+$("mute").onclick=()=>{muted=!muted;$("mute").setAttribute("aria-pressed",muted);if(muted)level(0)};tap("mute",$("mute").onclick);
 check();
 </script></body></html>
