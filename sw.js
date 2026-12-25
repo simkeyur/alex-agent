@@ -1,5 +1,5 @@
 // Keeps the app opening without a connection. Always tries the network first, so updates show up right away. Never sees conversations.
-const CACHE="alex-2",FILES=["./","manifest.webmanifest","alex-192.png","alex-512.png","alex-180.png","alex.webp"];
+const CACHE="alex-3",FILES=["./","manifest.webmanifest","alex2-192.png","alex2-512.png","alex2-180.png","alex2.webp"];
 addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>skipWaiting())));
 addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("alex-")&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;
