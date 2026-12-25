@@ -1,4 +1,4 @@
-# Alex
+# Keya
 
 An installable phone app for talking to a self-hosted voice agent over a WebSocket. This repository holds only the page; the agent runs elsewhere, and you supply its address and passcode.
 

@@ -1,2 +1,2 @@
-{"id":"./","name":"Alex","short_name":"Alex","description":"Talk to your personal voice agent.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#000000","theme_color":"#000000",
+{"id":"./","name":"Keya","short_name":"Keya","description":"Talk to your personal voice agent.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#000000","theme_color":"#000000",
 "icons":[{"src":"alex2-192.png","sizes":"192x192","type":"image/png"},{"src":"alex2-512.png","sizes":"512x512","type":"image/png"},{"src":"alex2-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

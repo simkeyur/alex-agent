@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' wss: ws://localhost:*; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#000000"><title>Alex</title>
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#000000"><title>Keya</title>
 <script>
 // iPhone gives an installed app empty storage of its own. Without a manifest it installs the current address, setup link included, so the app opens already set up.
 if(navigator.standalone===undefined){const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.append(l)}
 </script>
 <link rel="icon" href="alex2-192.png"><link rel="apple-touch-icon" href="alex2-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Alex"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Keya"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
 :root{color-scheme:dark;--level:0;--fg:#fff;--dim:#ffe9d8c4;--go:#30d158;--end:#ff3b30;--warm:#ffc48a;--rim:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #ffffff14,inset 0 0 0 .5px #ffffff38}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}[hidden]{display:none!important}
@@ -48,7 +48,7 @@ input{width:100%;margin-top:6px;padding:14px 16px;border-radius:16px;border:0;ba
 @media(prefers-reduced-transparency:reduce){.glass{background:#3a3a3c;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){*,::after{transition:none!important}}
 </style></head><body><main id="app">
-<header><div class="line"><i id="dot"></i><p id="status" role="status">Personal assistant</p></div><h1>Alex</h1><div class="chips" id="chips" hidden><button id="web" aria-pressed="false" aria-label="Cloud: let Alex use Gemini and the web"><span><i></i>Cloud</span></button><button id="cap" aria-pressed="true"><span>Transcript</span></button></div></header>
+<header><div class="line"><i id="dot"></i><p id="status" role="status">Personal assistant</p></div><h1>Keya</h1><div class="chips" id="chips" hidden><button id="web" aria-pressed="false" aria-label="Cloud: let Keya use Gemini and the web"><span><i></i>Cloud</span></button><button id="cap" aria-pressed="true"><span>Transcript</span></button></div></header>
 <div id="face" aria-hidden="true"><img src="alex.webp" alt="" draggable="false"></div>
 <p id="hint">Tap Call and just speak. You can interrupt her any time.</p>
 <div id="log" aria-live="polite" hidden></div>
@@ -56,7 +56,7 @@ input{width:100%;margin-top:6px;padding:14px 16px;border-radius:16px;border:0;ba
 <button class="key" id="mute" aria-pressed="false" hidden><i class="glass"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5.5-3a5.5 5.5 0 0 1-11 0H5a7 7 0 0 0 6.2 6.95V22h1.6v-3.05A7 7 0 0 0 19 12z"/></svg></i><span>Mute</span></button>
 <button class="key" id="call"><i class="glass"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg></i><span>Call</span></button>
 <button class="key" id="end" hidden><i class="glass"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg></i><span>End</span></button>
-<button class="key" id="out" aria-label="Change where Alex is heard" hidden><i class="glass"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9zm11.500 3a4 4 0 0 0-2-3.460v6.920a4 4 0 0 0 2-3.460zM13.500 3.500v2.100a7 7 0 0 1 0 12.800v2.100a9 9 0 0 0 0-17z"/></svg></i><span>Speaker</span></button>
+<button class="key" id="out" aria-label="Change where Keya is heard" hidden><i class="glass"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9zm11.500 3a4 4 0 0 0-2-3.460v6.920a4 4 0 0 0 2-3.460zM13.500 3.500v2.100a7 7 0 0 1 0 12.800v2.100a9 9 0 0 0 0-17z"/></svg></i><span>Speaker</span></button>
 </div>
 <div class="pills" id="pills"><button id="memo" class="pill glass">Memory</button><button id="idb" class="pill glass">My IDs</button><button id="setup" class="pill glass">Connection</button></div>
 </main>
@@ -66,7 +66,7 @@ input{width:100%;margin-top:6px;padding:14px 16px;border-radius:16px;border:0;ba
 <label>Address<input id="addr" placeholder="wss://your-device.ts.net/alex" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
 <label>Passcode<input id="code" type="password" autocomplete="off"></label>
 <button id="done">Done</button></dialog>
-<dialog id="mem" class="glass" aria-labelledby="mt"><h2 id="mt">Memory</h2><p id="mtip" role="status"></p><textarea id="about" rows="12" aria-label="What Alex knows about you" hidden></textarea><button class="wide" id="keep" hidden>Save changes</button>
+<dialog id="mem" class="glass" aria-labelledby="mt"><h2 id="mt">Memory</h2><p id="mtip" role="status"></p><textarea id="about" rows="12" aria-label="What Keya knows about you" hidden></textarea><button class="wide" id="keep" hidden>Save changes</button>
 <label>Add something to remember<input id="fact" maxlength="400" autocomplete="off" enterkeyhint="done"></label>
 <button class="wide" id="erase">Erase everything</button><button id="mdone">Done</button></dialog>
 <dialog id="ids" class="glass" aria-labelledby="it"><h2 id="it">My IDs</h2><p id="itip" role="status"></p>
@@ -90,24 +90,24 @@ function open(tip){$("tip").textContent=tip;const share=!installed&&store.addr&&
 const link=()=>"#"+new URLSearchParams({url:store.addr,passcode:store.code});
 const carry=()=>{if(ios&&!installed&&store.addr&&store.code){store.link=link();history.replaceState(null,"",location.pathname+link())}else history.replaceState(null,"",location.pathname)};   // iPhone's Add to Home Screen saves this address
 function fromLink(){const l=location.hash,fresh=l&&(l!==store.link||!store.code)&&take(l.slice(1));if(fresh)store.link=l;carry();   // an installed app starts with its old link every time, so use each link once
- if(fresh&&!installed)open(ios?"This phone is set up. Now tap Share, then Add to Home Screen. Alex will open there already connected.":"This browser is set up. You can also install Alex from the browser menu.")}
+ if(fresh&&!installed)open(ios?"This phone is set up. Now tap Share, then Add to Home Screen. Keya will open there already connected.":"This browser is set up. You can also install Keya from the browser menu.")}
 fill();fromLink();addEventListener("hashchange",fromLink);
 $("addr").onchange=()=>{const a=$("addr").value=tidy($("addr").value);if(a!==store.addr){store.addr=a;store.code="";$("code").value=""}};
 $("code").onchange=()=>store.code=$("code").value.trim();
 $("setup").onclick=()=>open(store.code?"Connected details are saved on this device.":"Copy the setup link from your Mac, then paste it here.");$("done").onclick=()=>sheet.close();sheet.onclose=()=>{carry();check()};
-$("paste").onclick=async()=>{try{const t=await navigator.clipboard.readText();if(take(t.split("#")[1]||"")){sheet.close()}else $("tip").textContent="That is not an Alex setup link. Copy it again, then paste."}catch{$("tip").textContent="Pasting was not allowed. Type the address and passcode below."}};
+$("paste").onclick=async()=>{try{const t=await navigator.clipboard.readText();if(take(t.split("#")[1]||"")){sheet.close()}else $("tip").textContent="That is not a Keya setup link. Copy it again, then paste."}catch{$("tip").textContent="Pasting was not allowed. Type the address and passcode below."}};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname+link());$("copy").textContent="Copied"}catch{$("tip").textContent="Copying was not allowed. Open the setup link again in the app's browser."}setTimeout(()=>$("copy").textContent="Copy setup link",2500)};
-// Memory: what Alex has learned, as one text, over a short connection of its own.
+// Memory: what Keya has learned, as one text, over a short connection of its own.
 let mws,armed=0;const tell=(type,x={})=>mws?.readyState===1&&mws.send(JSON.stringify({type,...x}));
-let base="",saving=false;const dirty=()=>$("about").value.trim()!==base.trim();   // base: the text as Alex last sent it
+let base="",saving=false;const dirty=()=>$("about").value.trim()!==base.trim();   // base: the text as Keya last sent it
 function edited(){$("keep").hidden=!dirty();$("keep").disabled=!$("about").value.trim()}
 function facts(e){const t=e.text??e.facts.map(f=>f.text).join("\n"),wait=e.waiting?" Still sorting your last conversation.":"";$("erase").hidden=!t&&!e.waiting;
  if(dirty()&&!saving&&!$("about").hidden&&t)return;                       // never overwrite what is being typed
- $("mtip").textContent=(!t?"Nothing stored yet.":saving?"Saved.":"Change anything, then save. Alex tidies this every night.")+wait;saving=false;base=$("about").value=t;$("about").hidden=!t;edited()}
-$("about").oninput=edited;$("keep").onclick=()=>{saving=tell("memory.rewrite",{base,text:$("about").value})!==false;if(!saving)$("mtip").textContent="Not saved: can't reach Alex. Your text is still here."};
+ $("mtip").textContent=(!t?"Nothing stored yet.":saving?"Saved.":"Change anything, then save. Keya tidies this every night.")+wait;saving=false;base=$("about").value=t;$("about").hidden=!t;edited()}
+$("about").oninput=edited;$("keep").onclick=()=>{saving=tell("memory.rewrite",{base,text:$("about").value})!==false;if(!saving)$("mtip").textContent="Not saved: can't reach Keya. Your text is still here."};
 $("memo").onclick=()=>{if(!store.addr||!store.code)return open("Connect first, then you can see what she remembers.");base=$("about").value="";saving=false;$("about").hidden=$("keep").hidden=$("erase").hidden=true;$("mtip").textContent="Loading…";$("mem").showModal();
  const w=mws=new WebSocket(store.addr);w.onopen=()=>{w.send(JSON.stringify({type:"auth",passcode:store.code}));w.send(JSON.stringify({type:"memory.list"}))};w.onmessage=m=>{const e=JSON.parse(m.data);if(e.type==="memory.facts")facts(e)};
- w.onclose=e=>{if(mws===w){mws=null;$("mtip").textContent=e.code===4401?"Passcode not accepted.":"Can't reach Alex. Check that Tailscale is on."+(dirty()?" Your changes are not saved.":"");$("erase").hidden=true;saving=false}}};
+ w.onclose=e=>{if(mws===w){mws=null;$("mtip").textContent=e.code===4401?"Passcode not accepted.":"Can't reach Keya. Check that Tailscale is on."+(dirty()?" Your changes are not saved.":"");$("erase").hidden=true;saving=false}}};
 $("fact").onchange=()=>{const t=$("fact").value.trim();if(t&&tell("memory.save",{text:t})!==false)$("fact").value=""};
 $("erase").onclick=()=>{if(Date.now()-armed<4000){armed=0;$("erase").textContent="Erase everything";saving=true;tell("memory.erase")}else{armed=Date.now();$("erase").textContent="Tap again to erase for good";setTimeout(()=>$("erase").textContent="Erase everything",4000)}};
 $("mdone").onclick=()=>{if(dirty()&&$("about").value.trim()&&!saving){$("keep").onclick();if(!saving&&!armed){armed=1;return}}armed=0;$("mem").close()};   // saves first; if that fails, a second tap closes anyway
@@ -118,25 +118,25 @@ const hide=n=>n?"•••• "+n.slice(-4):"No number yet",cap1=t=>t[0].toUpper
 function idForm(on){$("iform").hidden=!on;$("idv").hidden=on;$("idone").hidden=on}
 function idShow(e){all=e.entries;const j=e.job,todo=all.filter(x=>!x.checked).length;
  if(!$("ikind").childElementCount)for(const k of e.kinds){const o=document.createElement("option");o.value=k;o.textContent=cap1(k);$("ikind").append(o)}
- $("itip").textContent=j.busy?(j.total?`Reading scans: ${j.done} of ${j.total}. You can close this.`:"Searching your Drive…"):todo?`${todo} to check. Alex uses an entry only after you save it.`:j.note||(all.length?"Tap one to see or change it.":"Nothing here yet.");
+ $("itip").textContent=j.busy?(j.total?`Reading scans: ${j.done} of ${j.total}. You can close this.`:"Searching your Drive…"):todo?`${todo} to check. Keya uses an entry only after you save it.`:j.note||(all.length?"Tap one to see or change it.":"Nothing here yet.");
  $("ifind").disabled=j.busy;$("ifind").textContent=j.busy?"Searching…":"Find my IDs in Drive";$("list").textContent="";
  for(const x of all){const b=document.createElement("button"),add=t=>{const s=document.createElement("small");s.textContent=t;b.append(s)};b.append(cap1(x.kind)+(x.name?" · "+x.name:""));add(hide(x.number)+(x.expires?" · expires "+x.expires:""));if(!x.checked){b.className="new";add("Check this"+(x.file?": "+x.file:""))}b.onclick=()=>idOpen(x);$("list").append(b)}
  clearTimeout(poll);if(j.busy)poll=setTimeout(()=>itell("ids.list"),3000)}
 function idOpen(x){cur=x;$("ikind").value=x.kind||"passport";$("iname").value=x.name||"";$("inum").value=x.number||"";$("iexp").value=x.expires||"";const u=/^https:/.test(x.url||"");$("src").hidden=!u;if(u)$("src").href=x.url;$("idel").hidden=!x.id;idel=0;$("idel").textContent="Delete";$("isave").textContent=x.id&&!x.checked?"It is correct, save":"Save";idForm(true)}
 $("idb").onclick=()=>{if(!store.addr||!store.code)return open("Connect first, then you can see your IDs.");all=[];$("list").textContent="";idForm(false);$("itip").textContent="Loading…";$("ids").showModal();
  const w=iws=new WebSocket(store.addr);w.onopen=()=>{w.send(JSON.stringify({type:"auth",passcode:store.code}));w.send(JSON.stringify({type:"ids.list"}))};w.onmessage=m=>{const e=JSON.parse(m.data);if(e.type==="ids.all")idShow(e)};
- w.onclose=e=>{if(iws===w){iws=null;$("itip").textContent=e.code===4401?"Passcode not accepted.":"Can't reach Alex. Check that Tailscale is on."}}};
+ w.onclose=e=>{if(iws===w){iws=null;$("itip").textContent=e.code===4401?"Passcode not accepted.":"Can't reach Keya. Check that Tailscale is on."}}};
 $("ifind").onclick=()=>itell("ids.find");$("iadd").onclick=()=>idOpen({});$("iback").onclick=()=>idForm(false);$("idone").onclick=()=>$("ids").close();
 $("iform").onsubmit=e=>{e.preventDefault();if(!$("inum").value.trim()||!$("iname").value.trim())return void($("itip").textContent="Fill in the name and the number first.");
- if(itell("ids.save",{id:cur.id,entry:{...cur,kind:$("ikind").value,name:$("iname").value,number:$("inum").value,expires:$("iexp").value}}))idForm(false);else $("itip").textContent="Not saved: can't reach Alex."};
-$("idel").onclick=()=>{if(idel&&Date.now()-idel<4000){if(itell("ids.remove",{id:cur.id}))idForm(false);else $("itip").textContent="Not deleted: can't reach Alex."}else{idel=Date.now();$("idel").textContent="Tap again to delete"}};
+ if(itell("ids.save",{id:cur.id,entry:{...cur,kind:$("ikind").value,name:$("iname").value,number:$("inum").value,expires:$("iexp").value}}))idForm(false);else $("itip").textContent="Not saved: can't reach Keya."};
+$("idel").onclick=()=>{if(idel&&Date.now()-idel<4000){if(itell("ids.remove",{id:cur.id}))idForm(false);else $("itip").textContent="Not deleted: can't reach Keya."}else{idel=Date.now();$("idel").textContent="Tap again to delete"}};
 $("ids").onclose=()=>{clearTimeout(poll);const w=iws;iws=null;w?.close();all=[];cur=null;$("list").textContent="";$("iform").reset()};
-// The dot: green when Alex can be reached and accepts the passcode.
+// The dot: green when Keya can be reached and accepts the passcode.
 const dot=x=>$("dot").className=x;let asking;
 function check(){if(phase!=="idle")return;if(!store.addr||!store.code){dot("");return status("Not set up yet")}
  let w;asking?.close();try{w=asking=new WebSocket(store.addr)}catch{dot("off");return status("That address is not valid")}
- const end=(d,t)=>{if(asking!==w)return;asking=null;clearTimeout(late);w.close();if(phase==="idle"){dot(d);status(t)}},late=setTimeout(()=>end("off","Can't reach Alex. Check that Tailscale is on."),8000);
- w.onopen=()=>w.send(JSON.stringify({type:"auth",passcode:store.code,check:true}));w.onmessage=()=>end("on","Connected");w.onclose=e=>end("off",e.code===4401?"Passcode not accepted":"Can't reach Alex. Check that Tailscale is on.")}
+ const end=(d,t)=>{if(asking!==w)return;asking=null;clearTimeout(late);w.close();if(phase==="idle"){dot(d);status(t)}},late=setTimeout(()=>end("off","Can't reach Keya. Check that Tailscale is on."),8000);
+ w.onopen=()=>w.send(JSON.stringify({type:"auth",passcode:store.code,check:true}));w.onmessage=()=>end("on","Connected");w.onclose=e=>end("off",e.code===4401?"Passcode not accepted":"Can't reach Keya. Check that Tailscale is on.")}
 document.addEventListener("visibilitychange",()=>document.visibilityState==="visible"&&check());
 addEventListener("gesturestart",e=>e.preventDefault());
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
@@ -194,9 +194,9 @@ async function start(){if(phase!=="idle")return;
  stream.getAudioTracks()[0].onended=()=>stop("The microphone stopped. Call again to go on.");
  navigator.wakeLock?.request("screen").then(l=>phase==="idle"?l.release():lock=l).catch(()=>{});
  try{ws=new WebSocket(store.addr)}catch{return stop("That address is not valid")}
- const me=ws,lost="Can't reach Alex. Check that Tailscale is on.";setTimeout(()=>{if(phase==="starting"&&ws===me)stop(lost)},15000);
+ const me=ws,lost="Can't reach Keya. Check that Tailscale is on.";setTimeout(()=>{if(phase==="starting"&&ws===me)stop(lost)},15000);
  ws.onopen=()=>send("auth",{passcode:store.code});ws.onmessage=m=>on(JSON.parse(m.data));
- ws.onclose=e=>{dot("off");stop({4401:"Passcode not accepted. Paste the setup link again.",4409:"Alex was opened on another device."}[e.code]||(phase==="live"?"The connection dropped. Call again to go on.":lost))}}
+ ws.onclose=e=>{dot("off");stop({4401:"Passcode not accepted. Paste the setup link again.",4409:"Keya was opened on another device."}[e.code]||(phase==="live"?"The connection dropped. Call again to go on.":lost))}}
 function stop(why="Call ended"){phase="idle";ready=playing=speaking=false;if(ws){ws.onclose=ws.onmessage=null;ws.close();ws=null}
  stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=null;ctx?.close().catch(()=>{});ctx=line=null;lock?.release();lock=null;level(0);mine?.remove();mine=null;rest();clearInterval(timer);status(why);
  show(false);app.classList.remove("nocap");$("cap").setAttribute("aria-pressed",true);if(!$("log").childElementCount){app.classList.remove("live");$("log").hidden=true;$("hint").hidden=false}}
@@ -215,7 +215,7 @@ $("out").onclick=async()=>{const ear=outs.findIndex(d=>EAR.test(d.label)),next=!
  catch(x){if(first){voiceBox?.pause();relay=voiceBox=null}bubble("oops","This phone did not allow the switch.")}};
 let tapped=0;$("ear").onclick=()=>{if(Date.now()-tapped<450){tapped=0;$("ear").hidden=true}else tapped=Date.now()};   // so a cheek does not press End
 function quietBox(){voiceBox?.pause();if(voiceBox)voiceBox.srcObject=null;relay=voiceBox=null;$("ear").hidden=$("out").hidden=true}
-// Web search is the only thing that uses Gemini. Alex starts every call with it off and blocks it on the Jetson; this tells her otherwise.
+// Web search is the only thing that uses Gemini. Keya starts every call with it off and blocks it on the Jetson; this tells her otherwise.
 let web=false;try{web=localStorage.getItem("alexWeb")==="on"}catch{}
 function showWeb(){$("web").setAttribute("aria-pressed",web);}showWeb();
 $("web").onclick=()=>{web=!web;try{localStorage.setItem("alexWeb",web?"on":"off")}catch{}showWeb();if(ready)send("alex.web",{on:web})};
